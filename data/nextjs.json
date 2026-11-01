@@ -10,7 +10,7 @@
   "links": {
     "main": "https://nextjs.org",
     "telemetry": "https://nextjs.org/telemetry",
-    "privacy": "https://zeit.co/security#policy"
+    "privacy": "https://vercel.com/legal/privacy-policy"
   },
   "telemetry": [
     {

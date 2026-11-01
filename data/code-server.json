@@ -8,8 +8,8 @@
   "category_name": "Development",
   "description": "We use the data collected only to improve code-server.",
   "links": {
-    "main": "https://github.com/cdr/code-server",
-    "telemetry": "https://github.com/cdr/code-server/blob/main/docs/FAQ.md#how-can-i-disable-telemetry",
+    "main": "https://github.com/coder/code-server",
+    "telemetry": "https://github.com/coder/code-server/blob/main/docs/FAQ.md",
     "privacy": "https://coder.com/legal/privacy-policy"
   },
   "telemetry": [
@@ -27,7 +27,26 @@
           {
             "name": "Using commandline flag",
             "description": "Use the `--disable-telemetry` flag to completely disable telemetry.",
-            "link": "https://github.com/cdr/code-server/blob/main/docs/FAQ.md#how-can-i-disable-telemetry"
+            "link": "https://github.com/coder/code-server/blob/main/docs/FAQ.md"
+          }
+        ]
+      }
+    },
+    {
+      "id": "update-check",
+      "name": "Update check",
+      "traits": {
+        "official": true,
+        "usage_data": false,
+        "update_check": true,
+        "error_report": false
+      },
+      "target": {
+        "noop": [
+          {
+            "name": "Disable update checks",
+            "description": "Pass `--disable-update-check` when starting code-server.",
+            "link": "https://github.com/coder/code-server/blob/main/src/node/cli.ts"
           }
         ]
       }

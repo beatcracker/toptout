@@ -6,10 +6,10 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "Capacitor collects anonymous telemetry data about general usage. This is an opt-in program that provides insight to the Capacitor team to help improve the product.",
+  "description": "Capacitor collects anonymous telemetry data about general CLI usage. The CLI allows users to disable collection.",
   "links": {
     "main": "https://capacitorjs.com",
-    "telemetry": "https://capacitorjs.com/telemetry",
+    "telemetry": "https://capacitorjs.com/docs/cli/telemetry",
     "privacy": "https://ionic.io/privacy"
   },
   "telemetry": [
@@ -27,7 +27,7 @@
           "scope": {
             "user": {
               "path": {
-                "default": "nx"
+                "default": "npx"
               },
               "value": {
                 "opt_out": [

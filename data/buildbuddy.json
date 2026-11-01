@@ -6,7 +6,7 @@
   "description": "At BuildBuddy, we collect telemetry for the purpose of helping us build a better BuildBuddy.",
   "links": {
     "main": "https://www.buildbuddy.io/",
-    "telemetry": "https://docs.buildbuddy.io/docs/config-telemetry/",
+    "telemetry": "https://www.buildbuddy.io/docs/config-telemetry/",
     "privacy": "https://www.buildbuddy.io/privacy"
   },
   "telemetry": [
@@ -24,15 +24,15 @@
         "noop": [
           {
             "name": "Telemetry | Using commandline flag",
-            "description": "Provide `---disable_telemetry=true` flag.",
-            "link": "https://docs.buildbuddy.io/docs/config-telemetry/"
+            "description": "Provide `--disable_telemetry=true` flag.",
+            "link": "https://www.buildbuddy.io/docs/config-telemetry/"
           }
         ]
       }
     },
     {
       "id": "usage-data-google-analytics",
-      "name": "Usage data (Google Analytics(",
+      "name": "Usage data (Google Analytics)",
       "description": "We also use Google Analytics to collect pseudonymized usage data about how users are using the BuildBuddy product and how well it is performing.",
       "traits": {
         "official": true,
@@ -45,7 +45,7 @@
           {
             "name": "Google Analytics | Using commandline flag",
             "description": "Provide `--disable_ga=true` flag.",
-            "link": "https://docs.buildbuddy.io/docs/config-telemetry/"
+            "link": "https://www.buildbuddy.io/docs/config-telemetry/"
           }
         ]
       }

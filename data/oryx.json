@@ -9,8 +9,8 @@
   "description": "When utilized within Azure services, this project collects usage data and sends it to Microsoft to help improve our products and services.",
   "links": {
     "main": "https://github.com/microsoft/Oryx",
-    "privacy": "https://privacy.microsoft.com/en-us/privacystatement",
-    "telemetry": "https://github.com/microsoft/Oryx#datatelemetry"
+    "telemetry": "https://github.com/microsoft/Oryx#datatelemetry",
+    "privacy": "https://privacy.microsoft.com/en-us/privacystatement"
   },
   "telemetry": [
     {

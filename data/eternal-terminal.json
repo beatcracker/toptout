@@ -6,10 +6,10 @@
   ],
   "category_id": "applications",
   "category_name": "Applications",
-  "description": "Eternal Terminal collects crashes and errors in order to help us improve your experience. The data collected is anonymous.",
+  "description": "Eternal Terminal can report errors and crashes through Datadog and Sentry.",
   "links": {
     "main": "https://github.com/MisterTea/EternalTerminal",
-    "telemetry": "https://github.com/MisterTea/EternalTerminal/blob/55aafce51b7199908423efb4d4e69a4f61b22069/src/terminal/TelemetryService.cpp#L117-L120"
+    "telemetry": "https://github.com/MisterTea/EternalTerminal/blob/master/README.md"
   },
   "telemetry": [
     {
@@ -29,12 +29,24 @@
                 "default": "ET_NO_TELEMETRY"
               },
               "value": {
-                "opt_out": "ANY_VALUE",
+                "opt_out": "1",
                 "opt_in": null
               }
             }
           }
-        }
+        },
+        "noop": [
+          {
+            "name": "Disable client error reporting",
+            "description": "Start `et` with `--telemetry=false`.",
+            "link": "https://github.com/MisterTea/EternalTerminal/blob/master/README.md"
+          },
+          {
+            "name": "Disable server error reporting",
+            "description": "Set `telemetry=false` in `/etc/et.cfg` for the server.",
+            "link": "https://github.com/MisterTea/EternalTerminal/blob/master/README.md"
+          }
+        ]
       }
     }
   ]

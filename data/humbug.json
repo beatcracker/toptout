@@ -12,14 +12,14 @@
       "id": "usage-data",
       "name": "Usage data",
       "description": "For people who want to opt out of any Humbug reporting across any tool with a single setting.",
-      "links": {
-        "main": "https://github.com/bugout-dev/humbug/issues/13"
-      },
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://github.com/bugout-dev/humbug/issues/13"
       },
       "target": {
         "env": {

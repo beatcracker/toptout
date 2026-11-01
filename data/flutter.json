@@ -9,18 +9,51 @@
   "description": "If you have not opted-out of Flutter's analytics and crash reporting, when a flutter command crashes it attempts to send a crash report to Google in order to help Google contribute improvements to Flutter over time.",
   "links": {
     "main": "https://flutter.dev/",
-    "telemetry": "https://flutter.dev/docs/reference/crash-reporting",
+    "telemetry": "https://docs.flutter.dev/reference/crash-reporting",
     "privacy": "https://policies.google.com/privacy"
   },
   "telemetry": [
     {
       "id": "crash-reporting",
-      "name": "Crash reporting",
+      "name": "Analytics and crash reporting",
       "traits": {
         "official": true,
-        "usage_data": false,
+        "usage_data": true,
         "update_check": false,
         "error_report": true
+      },
+      "target": {
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "flutter"
+              },
+              "value": {
+                "opt_out": [
+                  "--disable-analytics"
+                ],
+                "opt_in": [
+                  "--enable-analytics"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "analytics-legacy-config",
+      "name": "Analytics and crash reporting (historical CLI config)",
+      "description": "In Flutter SDK releases using the legacy config command, the analytics setting also controls crash reports. Prefer the top-level --disable-analytics option in current versions.",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": true
+      },
+      "links": {
+        "main": "https://flutter.googlesource.com/mirrors/flutter/+/refs/tags/3.22.0-27.0.pre/packages/flutter_tools/lib/runner.dart"
       },
       "target": {
         "exec": {

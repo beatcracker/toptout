@@ -6,10 +6,10 @@
   ],
   "category_id": "vscode-extension",
   "category_name": "VSCode extension",
-  "description": "REST Client sends out anonymous usage data.",
+  "description": "REST Client can send anonymous usage data when enabled. Telemetry is disabled by default.",
   "links": {
     "main": "https://marketplace.visualstudio.com/items?itemName=humao.rest-client",
-    "telemetry": "https://github.com/Huachao/vscode-restclient#settings"
+    "telemetry": "https://github.com/Huachao/vscode-restclient/blob/master/README.md"
   },
   "telemetry": [
     {

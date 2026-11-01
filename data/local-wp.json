@@ -3,30 +3,46 @@
   "name": "Local WP",
   "category_id": "development",
   "category_name": "Development",
-  "description": "App interactions are tracked via [segment.com](https://segment.com/)",
+  "description": "Local WP offers separate opt-in usage and error reporting settings.",
   "links": {
     "main": "https://localwp.com/",
-    "telemetry": "https://localwp.com/legal/privacy-policy/"
+    "telemetry": "https://localwp.com/data-reporting/"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Usage reporting",
       "traits": {
-        "official": false,
+        "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
       },
-      "links": {
-        "main": "https://twitter.com/Bjorn_W/status/1417492807154085889"
+      "target": {
+        "noop": [
+          {
+            "name": "Disable usage reporting",
+            "description": "Open Local Preferences > Advanced and turn off usage reporting.",
+            "link": "https://localwp.com/data-reporting/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "error-reports",
+      "name": "Error reporting",
+      "traits": {
+        "official": true,
+        "usage_data": false,
+        "update_check": false,
+        "error_report": true
       },
       "target": {
         "noop": [
           {
-            "name": "Block tracking",
-            "description": "Add this record to your hosts file to block access to Segment\n ```\n0.0.0.0 api.segment.io\n```",
-            "link": "https://linuxize.com/post/how-to-edit-your-hosts-file/"
+            "name": "Disable error reporting",
+            "description": "Open Local Preferences > Advanced and turn off error reporting.",
+            "link": "https://localwp.com/data-reporting/"
           }
         ]
       }

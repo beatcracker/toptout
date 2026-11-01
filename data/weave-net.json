@@ -6,21 +6,23 @@
   ],
   "category_id": "devops",
   "category_name": "DevOps",
-  "description": "Weave Net periodically contacts Weaveworks servers for available versions. New versions are announced in the log and in the status summary.",
+  "description": "Older Weave Net releases periodically checked Weaveworks servers for new versions. The community v2.8.2 release disables this checkpoint by default.",
   "links": {
-    "main": "https://www.weave.works/",
-    "telemetry": "https://www.weave.works/docs/net/latest/install/installing-weave/#checkpoint",
-    "privacy": "https://www.weave.works/weaveworks-privacy-policy/"
+    "main": "https://github.com/weaveworks/weave",
+    "telemetry": "https://aventer-ug.github.io/weave/install/installing-weave"
   },
   "telemetry": [
     {
       "id": "update-check",
-      "name": "Update check",
+      "name": "Update check (before v2.8.2)",
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://aventer-ug.github.io/weave/install/installing-weave"
       },
       "target": {
         "env": {

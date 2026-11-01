@@ -6,18 +6,17 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "Ory's services collect summarized, anonymized data that can optionally be turned off.",
+  "description": "Ory telemetry can be disabled, but one startup identification event is still transmitted.",
   "links": {
     "main": "https://www.ory.sh/",
-    "telemetry": "https://www.ory.sh/docs/ecosystem/sqa/",
-    "privacy": "https://www.ory.sh/docs/ecosystem/sqa/#data-privacy"
+    "telemetry": "https://www.ory.com/docs/oss/telemetry"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Usage data (startup identification remains)",
       "traits": {
-        "official": false,
+        "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
@@ -38,14 +37,14 @@
         },
         "noop": [
           {
-            "name": "Using commandline flag",
-            "description": "Provide `--sqa-opt-out` flag to Ory product.",
-            "link": "https://www.ory.sh/docs/ecosystem/sqa/#opt-out"
+            "name": "Disable ongoing usage reporting",
+            "description": "Start the supported Ory service with `--sqa-opt-out`. One startup identification event is still sent.",
+            "link": "https://www.ory.com/docs/oss/telemetry#opt-out"
           },
           {
-            "name": "Using config file",
-            "description": "Set the yaml configuration key (if supported by Ory product):\n```yaml\nsqa.opt_out=true\n```",
-            "link": "https://www.ory.sh/docs/ecosystem/sqa/#opt-out"
+            "name": "Historical YAML setting",
+            "description": "Older Ory services may support `sqa.opt_out: true`. Confirm compatibility with your release.",
+            "link": "https://www.ory.com/docs/oss/telemetry"
           }
         ]
       }

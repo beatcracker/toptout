@@ -8,8 +8,8 @@
   "category_name": "Development",
   "description": "The software may collect information about you and your use of the software and send it to Microsoft. Microsoft may use this information to provide services and improve our products and services.",
   "links": {
-    "main": "https://docs.microsoft.com/en-us/powerapps/developer/data-platform/powerapps-cli",
-    "telemetry": "https://docs.microsoft.com/en-us/powerapps/developer/data-platform/powerapps-cli#telemetry",
+    "main": "https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction",
+    "telemetry": "https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/telemetry",
     "privacy": "https://privacy.microsoft.com/en-us/privacystatement"
   },
   "telemetry": [
@@ -23,6 +23,19 @@
         "error_report": false
       },
       "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "PP_TOOLS_TELEMETRY_OPTOUT"
+              },
+              "value": {
+                "opt_out": "1",
+                "opt_in": null
+              }
+            }
+          }
+        },
         "exec": {
           "scope": {
             "user": {

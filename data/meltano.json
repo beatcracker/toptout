@@ -27,11 +27,11 @@
           "scope": {
             "process": {
               "path": {
-                "default": "MELTANO_DISABLE_TRACKING"
+                "default": "MELTANO_SEND_ANONYMOUS_USAGE_STATS"
               },
               "value": {
-                "opt_out": "True",
-                "opt_in": null
+                "opt_out": "false",
+                "opt_in": "true"
               }
             }
           }
@@ -40,7 +40,7 @@
           {
             "name": "New project",
             "description": "When creating a new project, pass `--no-usage-stats` to meltano init",
-            "link": "https://www.meltano.com/docs/command-line-interface.html#init"
+            "link": "https://docs.meltano.com/reference/command-line-interface#init"
           },
           {
             "name": "Existing project",
@@ -48,6 +48,35 @@
             "link": "https://docs.meltano.com/reference/settings#send_anonymous_usage_stats"
           }
         ]
+      }
+    },
+    {
+      "id": "usage-data-disable-tracking-env",
+      "name": "Usage data (alternative environment variable)",
+      "description": "Disables all tracking when set to a truthy value.",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "links": {
+        "main": "https://docs.meltano.com/reference/settings#disable_tracking"
+      },
+      "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "MELTANO_DISABLE_TRACKING"
+              },
+              "value": {
+                "opt_out": "true",
+                "opt_in": null
+              }
+            }
+          }
+        }
       }
     }
   ]

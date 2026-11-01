@@ -6,32 +6,47 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "For our beta phase, we do send telemetry by default and associate it with the logged in user.",
+  "description": "Warp offers separate usage telemetry and crash reporting privacy controls.",
   "links": {
     "main": "https://www.warp.dev",
+    "telemetry": "https://docs.warp.dev/support-and-community/privacy-and-security/privacy",
     "privacy": "https://www.warp.dev/privacy"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
-      "description": "All app interactions are tracked via [segment.com](https://segment.com/)",
+      "name": "Usage analytics",
       "traits": {
-        "official": false,
+        "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
       },
-      "links": {
-        "main": "https://docs.warp.dev/getting-started/privacy",
-        "telemetry": "https://github.com/warpdotdev/Warp/issues/1346"
+      "target": {
+        "noop": [
+          {
+            "name": "Disable usage analytics",
+            "description": "In Warp Settings > Privacy, turn off Help improve Warp.",
+            "link": "https://docs.warp.dev/support-and-community/privacy-and-security/privacy"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crash-data",
+      "name": "Crash reporting",
+      "traits": {
+        "official": true,
+        "usage_data": false,
+        "update_check": false,
+        "error_report": true
       },
       "target": {
         "noop": [
           {
-            "name": "Block tracking",
-            "description": "Add this record to your hosts file to block access to Segment\n ```\n0.0.0.0 api.segment.io\n```",
-            "link": "https://linuxize.com/post/how-to-edit-your-hosts-file/"
+            "name": "Disable crash reports",
+            "description": "In Warp Settings > Privacy, turn off Send crash reports.",
+            "link": "https://docs.warp.dev/support-and-community/privacy-and-security/privacy"
           }
         ]
       }

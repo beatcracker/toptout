@@ -6,7 +6,7 @@
   "description": "In production, react-admin applications send an anonymous request on mount to a telemetry server operated by marmelab.",
   "links": {
     "main": "https://marmelab.com/react-admin/",
-    "telemetry": "https://github.com/marmelab/react-admin/blob/master/CHANGELOG.md#v3110",
+    "telemetry": "https://marmelab.com/react-admin/Admin.html#disabletelemetry",
     "privacy": "https://marmelab.com/en/legal"
   },
   "telemetry": [

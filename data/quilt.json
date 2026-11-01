@@ -9,7 +9,7 @@
   "description": "Quilt collect anonymous usage statistics to find bugs and prioritize features.",
   "links": {
     "main": "https://quiltdata.com/",
-    "telemetry": "https://docs.quiltdata.com/more/faq#does-quilt3-collect-anonymous-usage-statistics"
+    "telemetry": "https://docs.quilt.bio/quilt-python-sdk/api-reference/cli"
   },
   "telemetry": [
     {

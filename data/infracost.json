@@ -15,13 +15,13 @@
     {
       "id": "usage-data",
       "name": "Usage data",
+      "description": "Opt-out of telemetry when using a self-hosted Cloud Pricing API.",
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
       },
-      "description": "Opt-out of telemetry when using a self-hosted Cloud Pricing API.",
       "links": {
         "main": "https://www.infracost.io/docs/integrations/environment_variables/#infracost_self_hosted_telemetry"
       },
@@ -44,13 +44,13 @@
     {
       "id": "update-check",
       "name": "Update check",
+      "description": "Skip the Infracost update check.",
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
       },
-      "description": "Skip the Infracost update check.",
       "links": {
         "main": "https://www.infracost.io/docs/integrations/environment_variables/#infracost_skip_update_check"
       },

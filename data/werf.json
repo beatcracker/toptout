@@ -6,10 +6,10 @@
   ],
   "category_id": "devops",
   "category_name": "DevOps",
-  "description": "We collect anonymous usage data to improve werf’s features and steer its development in the right direction.",
+  "description": "Werf collects usage data, including command execution and project-related metadata, to guide its development.",
   "links": {
     "main": "https://werf.io/",
-    "telemetry": "https://werf.io/documentation/v1.2/resources/telemetry.html"
+    "telemetry": "https://werf.io/docs/v3/resources/telemetry.html"
   },
   "telemetry": [
     {

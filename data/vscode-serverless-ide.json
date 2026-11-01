@@ -9,13 +9,13 @@
   "description": "ServerlessIDE collects anonymous information related to the usage of the extensions, such as which commands were run, as well as performance and error data.",
   "links": {
     "main": "https://marketplace.visualstudio.com/items?itemName=ThreadHeap.serverless-ide-vscode",
-    "telemetry": "https://github.com/threadheap/serverless-ide-vscode/blob/master/packages/vscode/README.md#telemetry"
+    "telemetry": "https://github.com/threadheap/serverless-ide-vscode/blob/master/packages/vscode/README.md"
   },
   "telemetry": [
     {
       "id": "usage-and-crash-data",
       "name": "Usage data and crash reports",
-      "description": "We also respect the global telemetry setting [telemetry.enableTelemetry](https://toptout.me/#/?id=vscode); if that is set to false, ServerlessIDE telemetry is disabled.",
+      "description": "Restart VS Code after changing the extension telemetry setting. Do not rely on legacy VS Code global telemetry.enableTelemetry in modern versions.",
       "traits": {
         "official": true,
         "usage_data": true,

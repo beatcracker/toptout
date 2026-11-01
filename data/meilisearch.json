@@ -6,15 +6,15 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "MeiliSearch collects anonymous data regarding general usage. This helps us better understand developers' usage of MeiliSearch features. We also use Sentry to make us crash and error reports.",
+  "description": "Meilisearch collects anonymous general usage information to understand product feature usage.",
   "links": {
     "main": "https://github.com/meilisearch/MeiliSearch",
-    "telemetry": "https://github.com/meilisearch/MeiliSearch/blob/main/README.md#telemetry"
+    "telemetry": "https://www.meilisearch.com/docs/resources/help/telemetry"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data and crash reports",
+      "name": "Usage data",
       "traits": {
         "official": true,
         "usage_data": true,
@@ -34,7 +34,19 @@
               }
             }
           }
-        }
+        },
+        "noop": [
+          {
+            "name": "Disable analytics using a flag",
+            "description": "Start Meilisearch with `--no-analytics`.",
+            "link": "https://www.meilisearch.com/docs/resources/help/telemetry"
+          },
+          {
+            "name": "Disable analytics in TOML",
+            "description": "Set `no_analytics = true` in the Meilisearch config.toml file.",
+            "link": "https://www.meilisearch.com/docs/resources/self_hosting/configuration/reference#disable-analytics"
+          }
+        ]
       }
     }
   ]

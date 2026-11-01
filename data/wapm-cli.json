@@ -1,6 +1,6 @@
 {
   "id": "wapm-cli",
-  "name": "WAPM CLI",
+  "name": "WAPM CLI (historical alpha)",
   "executable_name": [
     "wapm"
   ],
@@ -9,17 +9,20 @@
   "description": "During the alpha, telemetry (specifically error logging to Sentry) is enabled by default in the WAPM CLI. We send and record information such as IP address, operating system name and version, and the error/panic message.",
   "links": {
     "main": "https://wasmer.io/",
-    "telemetry": "https://docs.wasmer.io/ecosystem/wapm/cli#telemetry"
+    "telemetry": "https://github.com/wasmerio/old-docs.wasmer.io/blob/master/ecosystem/wapm/cli.md"
   },
   "telemetry": [
     {
-      "id": "usage-data",
-      "name": "Usage data",
+      "id": "error-report",
+      "name": "Sentry error logging",
       "traits": {
         "official": true,
-        "usage_data": true,
+        "usage_data": false,
         "update_check": false,
-        "error_report": false
+        "error_report": true
+      },
+      "links": {
+        "main": "https://github.com/wasmerio/old-docs.wasmer.io/blob/master/ecosystem/wapm/cli.md"
       },
       "target": {
         "exec": {

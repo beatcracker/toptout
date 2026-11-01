@@ -9,22 +9,21 @@
   "description": "Strapi contains a feature in which anonymous and otherwise non-sensitive data is collected. This data is collectively aggregated for all our users, which when taken together give us a better global understanding of how users are interacting and using Strapi.",
   "links": {
     "main": "https://strapi.io/",
-    "telemetry": "https://strapi.io/documentation/developer-docs/latest/getting-started/usage-information.html",
+    "telemetry": "https://docs.strapi.io/cms/usage-information",
     "privacy": "https://strapi.io/privacy"
   },
   "telemetry": [
     {
       "id": "usage-data",
       "name": "Usage data",
-      "description": "Don't send telemetry usage data to Strapi.",
-      "links": {
-        "main": "https://strapi.io/documentation/developer-docs/latest/setup-deployment-guides/configurations.html#environment"
-      },
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://docs.strapi.io/cms/usage-information"
       },
       "target": {
         "env": {
@@ -39,40 +38,28 @@
               }
             }
           }
-        }
-      }
-    },
-    {
-      "id": "usage-data-project",
-      "name": "Usage data (per-project)",
-      "traits": {
-        "official": true,
-        "usage_data": true,
-        "update_check": false,
-        "error_report": false
-      },
-      "target": {
+        },
         "noop": [
           {
-            "name": "Disable per-project usage data reporting",
-            "description": "Should you decide to opt-out, you may do so by removing the 'uuid' property in the 'package.json' file located within the root of your project. This will automatically disable this feature.",
-            "link": "https://strapi.io/documentation/developer-docs/latest/getting-started/usage-information.html#opt-out"
+            "name": "Disable project telemetry in Strapi 5",
+            "description": "Run `strapi telemetry:disable`, or set `strapi.telemetryDisabled` to true in package.json.",
+            "link": "https://docs.strapi.io/cms/usage-information"
           }
         ]
       }
     },
     {
       "id": "update-check",
-      "name": "Update check",
-      "description": "Don't show the notification message about updating strapi in the terminal.",
-      "links": {
-        "main": "https://strapi.io/documentation/developer-docs/latest/setup-deployment-guides/configurations.html#environment"
-      },
+      "name": "Update notifications (Strapi v4 and earlier)",
+      "description": "STRAPI_DISABLE_UPDATE_NOTIFICATION is not supported in Strapi 5.",
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://docs-v5.strapi.io/cms/migration/v4-to-v5/breaking-changes/removed-support-for-some-env-options"
       },
       "target": {
         "env": {
@@ -88,6 +75,25 @@
             }
           }
         }
+      }
+    },
+    {
+      "id": "update-check-v5",
+      "name": "Update notifications (Strapi 5)",
+      "traits": {
+        "official": true,
+        "usage_data": false,
+        "update_check": true,
+        "error_report": false
+      },
+      "target": {
+        "noop": [
+          {
+            "name": "Disable Strapi 5 update notifications",
+            "description": "Set `logger.updates.enabled` to `false` in config/server.js.",
+            "link": "https://docs-v5.strapi.io/cms/migration/v4-to-v5/breaking-changes/removed-support-for-some-env-options"
+          }
+        ]
       }
     }
   ]

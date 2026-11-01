@@ -34,7 +34,14 @@
               }
             }
           }
-        }
+        },
+        "noop": [
+          {
+            "name": "Disable analytics using DO_NOT_TRACK",
+            "description": "Set `DO_NOT_TRACK=1` in the choosenim process environment as an alternative to CHOOSENIM_NO_ANALYTICS=1.",
+            "link": "https://github.com/dom96/choosenim/blob/master/analytics.md"
+          }
+        ]
       }
     }
   ]

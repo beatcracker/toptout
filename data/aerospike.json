@@ -15,12 +15,16 @@
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Standalone Telemetry Agent usage data",
+      "description": "Restart Aerospike or the Telemetry Agent after changing telemetry settings.",
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://github.com/aerospike/aerospike-telemetry-agent/blob/master/doc/README.md"
       },
       "target": {
         "exec": {

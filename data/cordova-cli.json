@@ -6,10 +6,10 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "We use the gathered information to help us make our tool more useful and to better understand how it is used. We do not track or collect personally identifiable information or associate gathered data with any personally identifying information from other sources.",
+  "description": "Cordova CLI 12.x documented a voluntary telemetry opt-in prompt and commands to turn usage reporting on or off.",
   "links": {
     "main": "https://cordova.apache.org",
-    "telemetry": "https://cordova.apache.org/docs/en/latest/reference/cordova-cli/#global-command-list",
+    "telemetry": "https://cordova.apache.org/archive/docs/en/12.x-2025.01/reference/cordova-cli/#cordova-telemetry-command",
     "privacy": "https://cordova.apache.org/privacy/"
   },
   "telemetry": [
@@ -22,20 +22,10 @@
         "update_check": false,
         "error_report": false
       },
+      "links": {
+        "main": "https://cordova.apache.org/archive/docs/en/12.x-2025.01/reference/cordova-cli/#cordova-telemetry-command"
+      },
       "target": {
-        "env": {
-          "scope": {
-            "process": {
-              "path": {
-                "default": "CI"
-              },
-              "value": {
-                "opt_out": "ANY_VALUE",
-                "opt_in": null
-              }
-            }
-          }
-        },
         "exec": {
           "scope": {
             "user": {
@@ -49,12 +39,19 @@
                 ],
                 "opt_in": [
                   "telemetry",
-                  "off"
+                  "on"
                 ]
               }
             }
           }
-        }
+        },
+        "noop": [
+          {
+            "name": "Disable telemetry for one command",
+            "description": "Pass `--no-telemetry` when invoking a Cordova CLI command.",
+            "link": "https://cordova.apache.org/archive/docs/en/12.x-2025.01/reference/cordova-cli/#cordova-telemetry-command"
+          }
+        ]
       }
     }
   ]

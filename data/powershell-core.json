@@ -16,14 +16,14 @@
       "id": "usage-data",
       "name": "Usage data",
       "description": "PowerShell sends basic telemetry data to Microsoft. This data allows us to better understand the environments where PowerShell is used and enables us to prioritize new features and fixes.",
-      "links": {
-        "main": "https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry"
-      },
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry?view=powershell-7.6"
       },
       "target": {
         "env": {
@@ -41,9 +41,9 @@
         },
         "noop": [
           {
-            "name": "Disable telemetry in PowerShell Core 6.0",
-            "description": "You can opt-out from telemetry by creating 'DELETE_ME_TO_DISABLE_CONSOLEHOST_TELEMETRY' file in the directory where 'pwsh' binary is installed.",
-            "link": "https://docs.microsoft.com/en-us/powershell/scripting/whats-new/what-s-new-in-powershell-core-61#telemetry-can-only-be-disabled-with-an-environment-variable"
+            "name": "Disable early PowerShell Core 6.0 preview telemetry (historical file)",
+            "description": "On early PowerShell Core 6.0 prereleases containing DELETE_ME_TO_DISABLE_CONSOLEHOST_TELEMETRY in $PSHome, delete that file to disable ConsoleHost telemetry. Do not create it. This mechanism was removed in later PowerShell releases; use POWERSHELL_TELEMETRY_OPTOUT instead.",
+            "link": "https://github.com/PowerShell/PowerShell/blob/v6.0.0-beta.1/CHANGELOG.md"
           }
         ]
       }
@@ -59,7 +59,7 @@
         "error_report": false
       },
       "links": {
-        "main": "https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_update_notification"
+        "main": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_update_notifications?view=powershell-7.6"
       },
       "target": {
         "env": {

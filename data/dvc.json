@@ -38,25 +38,6 @@
         },
         "exec": {
           "scope": {
-            "user": {
-              "path": {
-                "default": "dvc"
-              },
-              "value": {
-                "opt_out": [
-                  "config",
-                  "core.analytics",
-                  "false",
-                  "--global"
-                ],
-                "opt_in": [
-                  "config",
-                  "core.analytics",
-                  "true",
-                  "--global"
-                ]
-              }
-            },
             "machine": {
               "path": {
                 "default": "dvc"
@@ -73,6 +54,25 @@
                   "core.analytics",
                   "true",
                   "--system"
+                ]
+              }
+            },
+            "user": {
+              "path": {
+                "default": "dvc"
+              },
+              "value": {
+                "opt_out": [
+                  "config",
+                  "core.analytics",
+                  "false",
+                  "--global"
+                ],
+                "opt_in": [
+                  "config",
+                  "core.analytics",
+                  "true",
+                  "--global"
                 ]
               }
             }

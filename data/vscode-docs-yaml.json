@@ -15,12 +15,12 @@
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Usage data and error reports",
       "traits": {
         "official": false,
         "usage_data": true,
         "update_check": false,
-        "error_report": false
+        "error_report": true
       },
       "target": {
         "json_file": {

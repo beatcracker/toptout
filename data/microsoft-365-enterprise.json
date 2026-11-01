@@ -1,6 +1,6 @@
 {
   "id": "microsoft-365-enterprise",
-  "name": "Microsoft 365 | Enterprise",
+  "name": "Microsoft 365 Apps for enterprise",
   "executable_name": [
     "winword"
   ],
@@ -9,7 +9,7 @@
   "description": "Microsoft is committed to providing you with the information and controls you need to make choices about how your data is collected and used when you’re using Microsoft 365 Apps for enterprise (previously named Office 365 ProPlus).",
   "links": {
     "main": "https://www.microsoft.com/en-us/microsoft-365/enterprise",
-    "telemetry": "https://docs.microsoft.com/en-us/deployoffice/privacy/manage-privacy-controls",
+    "telemetry": "https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/manage-privacy-controls",
     "privacy": "https://privacy.microsoft.com/en-us/privacystatement"
   },
   "telemetry": [
@@ -24,12 +24,12 @@
         "error_report": false
       },
       "links": {
-        "main": "https://docs.microsoft.com/en-us/deployoffice/privacy/overview-privacy-controls#diagnostic-data-sent-from-microsoft-365-apps-for-enterprise-to-microsoftd"
+        "main": "https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/manage-privacy-controls"
       },
       "target": {
         "exec": {
           "scope": {
-            "machine": {
+            "user": {
               "path": {
                 "macos": "defaults"
               },
@@ -54,7 +54,7 @@
           "scope": {
             "user": {
               "root": "HKEY_CURRENT_USER",
-              "path": "Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy",
+              "path": "Software\\Policies\\Microsoft\\office\\common\\clienttelemetry",
               "key": "SendTelemetry",
               "type": "REG_DWORD",
               "value": {

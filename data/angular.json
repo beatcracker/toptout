@@ -8,8 +8,8 @@
   "category_name": "Development",
   "description": "When installing the Angular CLI or upgrading an existing version, you are prompted to allow global collection of usage statistics. If you say no or skip the prompt, no data is collected.",
   "links": {
-    "main": "https://angular.io",
-    "telemetry": "https://angular.io/cli/analytics"
+    "main": "https://angular.dev/",
+    "telemetry": "https://angular.dev/cli/analytics/disable"
   },
   "telemetry": [
     {
@@ -23,8 +23,7 @@
         "error_report": false
       },
       "links": {
-        "main": "https://angular.io/analytics",
-        "telemetry": "https://github.com/angular/angular-cli/blob/master/docs/design/analytics.md#disabling-usage-analytics"
+        "main": "https://angular.dev/cli/analytics/disable"
       },
       "target": {
         "env": {
@@ -49,6 +48,43 @@
               "value": {
                 "opt_out": [
                   "analytics",
+                  "off",
+                  "--global"
+                ],
+                "opt_in": [
+                  "analytics",
+                  "on",
+                  "--global"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "usage-data-workspace",
+      "name": "Workspace analytics",
+      "description": "Run within an Angular workspace. Without --global the setting is not written to the global user configuration.",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "links": {
+        "main": "https://angular.dev/cli/analytics/disable"
+      },
+      "target": {
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "ng"
+              },
+              "value": {
+                "opt_out": [
+                  "analytics",
                   "off"
                 ],
                 "opt_in": [
@@ -63,7 +99,7 @@
     },
     {
       "id": "usage-data-custom",
-      "name": "Usage data (custom)",
+      "name": "Custom analytics (before Angular CLI v15)",
       "description": "Gather usage data in your own Google Analytics. This configuration option is separate from and in addition to other usage analytics that your users may be sharing with Google.",
       "traits": {
         "official": true,
@@ -72,8 +108,8 @@
         "error_report": false
       },
       "links": {
-        "main": "https://angular.io/cli/usage-analytics-gathering",
-        "telemetry": "https://angular.io/cli/usage-analytics-gathering"
+        "main": "https://github.com/angular/angular-cli/blob/14.2.x/docs/design/analytics.md",
+        "telemetry": "https://github.com/angular/angular-cli/blob/14.2.x/docs/design/analytics.md"
       },
       "target": {
         "env": {

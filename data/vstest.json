@@ -6,7 +6,7 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "Going forward vstest platform will enable collection of rich telemetry data points to helps us and any vstest consuming platform in making the right choices to improve end user experience.",
+  "description": "VSTest does not send its command telemetry by default. Collection requires VSTEST_TELEMETRY_OPTEDIN=1.",
   "links": {
     "main": "https://github.com/microsoft/vstest/",
     "telemetry": "https://github.com/Microsoft/vstest-docs/blob/main/RFCs/0015-Telemetry.md",
@@ -16,14 +16,14 @@
     {
       "id": "usage-data",
       "name": "Usage data",
-      "links": {
-        "main": "https://github.com/microsoft/vstest/blob/main/src/vstest.console/TestPlatformHelpers/TestRequestManager.cs#L1047"
-      },
       "traits": {
         "official": false,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://github.com/microsoft/vstest/blob/main/src/vstest.console/TestPlatformHelpers/TestRequestManager.cs"
       },
       "target": {
         "env": {
@@ -34,7 +34,7 @@
               },
               "value": {
                 "opt_out": "0",
-                "opt_in": null
+                "opt_in": "1"
               }
             }
           }

@@ -5,22 +5,21 @@
   "category_name": "Development",
   "description": "Since TYPO3 CMS 6.2, the Install Tool allows integrators to update the TYPO3 Core with a click of a button.",
   "links": {
-    "main": "https://github.com/instructure/canvas-lms",
-    "privacy": "https://www.instructure.com/canvas/privacy"
+    "main": "https://typo3.org/"
   },
   "telemetry": [
     {
       "id": "update-check",
-      "name": "Update check",
-      "description": "The Core Updater functionality can be turned off, in order to avoid users using it, i.e. if you use your own update mechanism. This feature is already disabled when TYPO3 is installed via Composer.",
-      "links": {
-        "main": "https://docs.typo3.org/m/typo3/guide-installation/master/en-us/Legacy/Index.html#disabling-the-core-updater"
-      },
+      "name": "Core updater (classic installations)",
+      "description": "Disable the Core Updater for classic non-Composer installations. Composer installations already have this updater disabled.",
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://docs.typo3.org/m/typo3/reference-coreapi/13.4/en-us/Administration/Upgrade/Legacy/Index.html"
       },
       "target": {
         "env": {
@@ -40,16 +39,16 @@
     },
     {
       "id": "update-check-compat",
-      "name": "Update check (Apache compatibility)",
+      "name": "Core updater (Apache compatibility)",
       "description": "Using Apache `mod_rewrite` in certain setups makes environment variables from original requests available in the target request as `REDIRECT_<envvar>`.",
-      "links": {
-        "main": "https://forge.typo3.org/issues/53188"
-      },
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://forge.typo3.org/issues/53188"
       },
       "target": {
         "env": {

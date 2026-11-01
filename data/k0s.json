@@ -9,8 +9,7 @@
   "description": "To improve the end-user experience k0s is configured by default to collect telemetry data from clusters and send it to the k0s development team.",
   "links": {
     "main": "https://k0sproject.io/",
-    "telemetry": "https://docs.k0sproject.io/v1.22.2+k0s.0/configuration/#spectelemetry",
-    "privacy": "https://www.mirantis.com/company/privacy-policy/"
+    "telemetry": "https://docs.k0sproject.io/v1.22.2+k0s.0/configuration/#spectelemetry"
   },
   "telemetry": [
     {
@@ -26,7 +25,7 @@
         "noop": [
           {
             "name": "Disable usage data reporting",
-            "description": "To disable the telemetry function, change the enabled setting to `false`:\n ```yaml\nspec:\n    telemetry:\n      enabled: true\n```",
+            "description": "To disable the telemetry function, change the enabled setting to `false`:\n ```yaml\nspec:\n    telemetry:\n      enabled: false\n```",
             "link": "https://docs.k0sproject.io/v1.22.2+k0s.0/configuration/#spectelemetry"
           }
         ]

@@ -9,8 +9,8 @@
   "description": "By default, Rover collects some anonymous usage data to help us improve the tool.",
   "links": {
     "main": "https://www.apollographql.com/docs/rover/",
-    "privacy": "https://www.apollographql.com/Apollo-Privacy-Policy.pdf",
-    "telemetry": "https://www.apollographql.com/docs/rover/privacy/"
+    "telemetry": "https://www.apollographql.com/docs/rover/privacy/",
+    "privacy": "https://www.apollographql.com/Apollo-Privacy-Policy.pdf"
   },
   "telemetry": [
     {

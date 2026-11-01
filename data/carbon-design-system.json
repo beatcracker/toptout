@@ -3,10 +3,10 @@
   "name": "Carbon Design System",
   "category_id": "development",
   "category_name": "Development",
-  "description": "Carbon contains a telemetry feature that collects usage information for IBM and Carbon Design System properties.",
+  "description": "Carbon telemetry runs during CI installations outside pull requests on specified IBM and Carbon Design System GitHub remotes.",
   "links": {
     "main": "https://www.carbondesignsystem.com/",
-    "telemetry": "https://www.carbondesignsystem.com/help/faq/#telemetry",
+    "telemetry": "https://www.carbondesignsystem.com/support/faqs#telemetry",
     "privacy": "https://www.ibm.com/privacy"
   },
   "telemetry": [

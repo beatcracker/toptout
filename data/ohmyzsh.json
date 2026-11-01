@@ -6,12 +6,13 @@
   "description": "By default, you will be prompted to check for upgrades every few weeks.",
   "links": {
     "main": "https://ohmyz.sh/",
-    "telemetry": "https://github.com/ohmyzsh/ohmyzsh/tree/master#getting-updates"
+    "telemetry": "https://github.com/ohmyzsh/ohmyzsh/blob/master/README.md"
   },
   "telemetry": [
     {
       "id": "update-check",
-      "name": "Update check",
+      "name": "Update checks (legacy environment override)",
+      "description": "DISABLE_AUTO_UPDATE remains supported but is deprecated.",
       "traits": {
         "official": true,
         "usage_data": false,
@@ -31,7 +32,14 @@
               }
             }
           }
-        }
+        },
+        "noop": [
+          {
+            "name": "Disable updates with zstyle",
+            "description": "Add `zstyle ':omz:update' mode disabled` before sourcing Oh My Zsh in .zshrc.",
+            "link": "https://github.com/ohmyzsh/ohmyzsh/blob/master/README.md"
+          }
+        ]
       }
     }
   ]

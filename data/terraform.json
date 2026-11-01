@@ -17,14 +17,14 @@
       "id": "update-check",
       "name": "Update check",
       "description": "Disable checkpoint calls entirely.",
-      "links": {
-        "main": "https://www.terraform.io/docs/commands/index.html#disable_checkpoint"
-      },
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://www.terraform.io/docs/commands/index.html#disable_checkpoint"
       },
       "target": {
         "env": {
@@ -65,14 +65,14 @@
       "id": "update-check-signature",
       "name": "Update check signature",
       "description": "Disable the use of an anonymous signature in checkpoint requests. This allows Terraform to check for security bulletins but does not send the anonymous signature in these requests.",
-      "links": {
-        "main": "https://www.terraform.io/docs/commands/index.html#disable_checkpoint_signature"
-      },
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://www.terraform.io/docs/commands/index.html#disable_checkpoint_signature"
       },
       "target": {
         "plain_file": {

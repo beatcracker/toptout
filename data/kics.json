@@ -1,6 +1,6 @@
 {
   "id": "kics",
-  "name": "Kics",
+  "name": "KICS",
   "executable_name": [
     "kics"
   ],
@@ -9,17 +9,17 @@
   "description": "Kics is using Sentry's application monitoring platform for crash reports collection: https://sentry.io/",
   "links": {
     "main": "https://kics.io/",
-    "telemetry": "https://github.com/Checkmarx/kics/blob/master/docs/commands.md#disable-telemetry"
+    "telemetry": "https://github.com/Checkmarx/kics/blob/master/docs/commands.md"
   },
   "telemetry": [
     {
-      "id": "usage-data-current",
-      "name": "Usage data (current)",
+      "id": "error-report-current",
+      "name": "Crash reporting",
       "traits": {
         "official": true,
-        "usage_data": true,
+        "usage_data": false,
         "update_check": false,
-        "error_report": false
+        "error_report": true
       },
       "links": {
         "main": "https://github.com/Checkmarx/kics/issues/3876"
@@ -32,7 +32,7 @@
                 "default": "DISABLE_CRASH_REPORT"
               },
               "value": {
-                "opt_out": "1",
+                "opt_out": "0",
                 "opt_in": null
               }
             }
@@ -42,7 +42,7 @@
     },
     {
       "id": "usage-data-legacy",
-      "name": "Usage data (legacy)",
+      "name": "Usage data (legacy versions)",
       "traits": {
         "official": true,
         "usage_data": true,

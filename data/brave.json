@@ -6,23 +6,24 @@
   ],
   "category_id": "applications",
   "category_name": "Applications",
-  "description": "Brave collects anonymized usage metrics and can send crash reports.",
+  "description": "Brave Browser offers separate privacy-preserving product analytics, daily usage ping and crash reporting settings.",
   "links": {
     "main": "https://brave.com/",
+    "telemetry": "https://support.brave.app/hc/en-us/articles/38305898674957-How-do-I-hide-or-disable-features-in-Brave",
     "privacy": "https://brave.com/privacy/browser/"
   },
   "telemetry": [
     {
-      "id": "usage-data",
-      "name": "Usage data",
-      "links": {
-        "main": "https://support.brave.com/hc/en-us/articles/4403568397837-Brave-Search-FAQ"
-      },
+      "id": "brave-search-usage",
+      "name": "Brave Search usage metrics",
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://support.brave.com/hc/en-us/articles/4403568397837-Brave-Search-FAQ"
       },
       "target": {
         "noop": [
@@ -36,7 +37,7 @@
     },
     {
       "id": "crash-data",
-      "name": "Crash data",
+      "name": "Browser crash reporting",
       "traits": {
         "official": true,
         "usage_data": false,
@@ -48,7 +49,45 @@
           {
             "name": "Crash reports",
             "description": "Enable or disable automatic crash reporting",
-            "link": "https://support.brave.com/hc/en-us/articles/360017905872-How-do-I-enable-or-disable-automatic-crash-reporting-"
+            "link": "https://support.brave.app/hc/en-us/articles/38305898674957-How-do-I-hide-or-disable-features-in-Brave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "browser-p3a",
+      "name": "Browser private product analytics (P3A)",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "target": {
+        "noop": [
+          {
+            "name": "Disable P3A",
+            "description": "In Brave Settings > Privacy and Security > Data Collection, turn off privacy-preserving product analytics.",
+            "link": "https://support.brave.app/hc/en-us/articles/38305898674957-How-do-I-hide-or-disable-features-in-Brave"
+          }
+        ]
+      }
+    },
+    {
+      "id": "browser-daily-ping",
+      "name": "Browser daily usage ping",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "target": {
+        "noop": [
+          {
+            "name": "Disable daily usage ping",
+            "description": "In Brave Settings > Privacy and Security > Data Collection, turn off daily usage ping.",
+            "link": "https://support.brave.app/hc/en-us/articles/38305898674957-How-do-I-hide-or-disable-features-in-Brave"
           }
         ]
       }

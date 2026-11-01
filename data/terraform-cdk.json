@@ -1,6 +1,6 @@
 {
   "id": "terraform-cdk",
-  "name": "Cloud Development Kit for Terraform",
+  "name": "CDK for Terraform (archived)",
   "executable_name": [
     "cdktf-cli"
   ],
@@ -9,7 +9,7 @@
   "description": "CDK for Terraform CLI (cdktf-cli) interacts with a HashiCorp service called Checkpoint to report project metrics such as cdktf version, project language, provider name, platform name, and other details that help guide the project maintainers with feature and roadmap decisions.",
   "links": {
     "main": "https://github.com/hashicorp/terraform-cdk",
-    "telemetry": "https://github.com/hashicorp/terraform-cdk/blob/master/docs/working-with-cdk-for-terraform/telemetry.md",
+    "telemetry": "https://docs.hashicorp.com/terraform/cdktf/telemetry",
     "privacy": "https://hashicorp.com/privacy"
   },
   "telemetry": [
@@ -21,6 +21,9 @@
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://docs.hashicorp.com/terraform/cdktf/telemetry"
       },
       "target": {
         "env": {
@@ -36,6 +39,25 @@
             }
           }
         }
+      }
+    },
+    {
+      "id": "crash-reports",
+      "name": "Sentry crash reports",
+      "traits": {
+        "official": true,
+        "usage_data": false,
+        "update_check": false,
+        "error_report": true
+      },
+      "target": {
+        "noop": [
+          {
+            "name": "Disable crash reports",
+            "description": "Set `sendCrashReports` to `false` in cdktf.json.",
+            "link": "https://docs.hashicorp.com/terraform/cdktf/telemetry"
+          }
+        ]
       }
     }
   ]

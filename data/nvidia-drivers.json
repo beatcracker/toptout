@@ -1,6 +1,6 @@
 {
   "id": "nvidia-drivers",
-  "name": "Nvidia drivers",
+  "name": "NVIDIA drivers",
   "executable_name": [
     "nvcontainer.exe"
   ],

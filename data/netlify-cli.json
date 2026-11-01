@@ -9,20 +9,50 @@
   "description": "By default, Netlify collects data on usage of Netlify CLI commands. We do this to improve the reliability and performance of Netlify CLI, and to help drive new features and improvements.",
   "links": {
     "main": "https://netlify.com",
-    "telemetry": "https://docs.netlify.com/cli/get-started/#usage-data-collection",
+    "telemetry": "https://cli.netlify.com/#telemetry",
     "privacy": "https://www.netlify.com/privacy/"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Usage and error telemetry",
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
-        "error_report": false
+        "error_report": true
       },
       "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "NETLIFY_TELEMETRY_DISABLED"
+              },
+              "value": {
+                "opt_out": "1",
+                "opt_in": null
+              }
+            }
+          }
+        },
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "netlify"
+              },
+              "value": {
+                "opt_out": [
+                  "--telemetry-disable"
+                ],
+                "opt_in": [
+                  "--telemetry-enable"
+                ]
+              }
+            }
+          }
+        },
         "json_file": {
           "scope": {
             "user": {
@@ -43,23 +73,13 @@
             }
           }
         },
-        "exec": {
-          "scope": {
-            "user": {
-              "path": {
-                "default": "netlify"
-              },
-              "value": {
-                "opt_out": [
-                  "--telemetry-disable"
-                ],
-                "opt_in": [
-                  "--telemetry-enable"
-                ]
-              }
-            }
+        "noop": [
+          {
+            "name": "Alternative environment variable",
+            "description": "Set `DO_NOT_TRACK=1` in the Netlify CLI process environment to disable usage and error telemetry.",
+            "link": "https://cli.netlify.com/#telemetry"
           }
-        }
+        ]
       }
     }
   ]

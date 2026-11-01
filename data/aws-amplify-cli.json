@@ -1,6 +1,6 @@
 {
   "id": "aws-amplify-cli",
-  "name": "AWS Amplify CLI",
+  "name": "AWS Amplify CLI (Gen 1)",
   "executable_name": [
     "amplify"
   ],
@@ -9,13 +9,14 @@
   "description": "AWS Amplify CLI sends anonymized information such as system metadata, usage metrics and errors.",
   "links": {
     "main": "https://aws.amazon.com/amplify/",
-    "telemetry": "https://docs.amplify.aws/cli/reference/usage-data/",
+    "telemetry": "https://docs.amplify.aws/gen1/react/tools/cli/reference/usage-data/",
     "privacy": "https://aws.amazon.com/compliance/data-privacy-faq/"
   },
   "telemetry": [
     {
       "id": "usage-data",
       "name": "Usage data",
+      "description": "Usage data preference applies to the CLI installation on the machine.",
       "traits": {
         "official": true,
         "usage_data": true,
@@ -25,7 +26,7 @@
       "target": {
         "exec": {
           "scope": {
-            "user": {
+            "machine": {
               "path": {
                 "default": "amplify"
               },

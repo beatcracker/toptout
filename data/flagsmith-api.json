@@ -1,13 +1,13 @@
 {
   "id": "flagsmith-api",
-  "name": "Flagsmith API",
+  "name": "Flagsmith API (historical self-hosted)",
   "category_id": "development",
   "category_name": "Development",
-  "description": "Flagsmith collects information about self hosted installations. This helps us understand how the platform is being used. This data is never shared outside of the organisation, and is anonymous by design.",
+  "description": "Early self-hosted Flagsmith API installations could send installation counts and server details at startup.",
   "links": {
     "main": "https://flagsmith.com/",
-    "privacy": "https://docs.flagsmith.com/deployment-overview/#api-telemetry",
-    "telemetry": "https://flagsmith.com/privacy-policy/"
+    "telemetry": "https://github.com/dhanesh/flagsmith-api#api-telemetry",
+    "privacy": "https://flagsmith.com/privacy-policy/"
   },
   "telemetry": [
     {
@@ -24,10 +24,10 @@
           "scope": {
             "process": {
               "path": {
-                "default": "TELEMETRY_DISABLED"
+                "default": "ENABLE_TELEMETRY"
               },
               "value": {
-                "opt_out": "ANY_VALUE",
+                "opt_out": "False",
                 "opt_in": null
               }
             }

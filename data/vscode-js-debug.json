@@ -6,37 +6,32 @@
   ],
   "category_id": "vscode-extension",
   "category_name": "VSCode extension",
-  "description": "The software may collect information about you and your use of the software.",
+  "description": "The JavaScript debugger follows VS Code's telemetry settings.",
   "links": {
-    "main": "https://marketplace.visualstudio.com/items?itemName=ms-vscode.js-debug"
+    "main": "https://marketplace.visualstudio.com/items?itemName=ms-vscode.js-debug",
+    "telemetry": "https://code.visualstudio.com/docs/configure/telemetry"
   },
   "telemetry": [
     {
       "id": "usage-data",
       "name": "Usage data",
-      "links": {
-        "main": "https://github.com/microsoft/vscode-js-debug/blob/12ec6df97f45b25b168e1eac8a17b802af73806f/src/ioc.ts#L168"
-      },
       "traits": {
-        "official": false,
+        "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
       },
+      "links": {
+        "main": "https://code.visualstudio.com/docs/configure/telemetry"
+      },
       "target": {
-        "env": {
-          "scope": {
-            "process": {
-              "path": {
-                "default": "DA_TEST_DISABLE_TELEMETRY"
-              },
-              "value": {
-                "opt_out": "1",
-                "opt_in": null
-              }
-            }
+        "noop": [
+          {
+            "name": "Disable VS Code telemetry",
+            "description": "Set `telemetry.telemetryLevel` to `off` in VS Code settings. Restart VS Code to stop crash reporting.",
+            "link": "https://code.visualstudio.com/docs/configure/telemetry"
           }
-        }
+        ]
       }
     }
   ]

@@ -9,7 +9,7 @@
   "description": "RESTler collects telemetry in order to understand usage and prioritize improvements.",
   "links": {
     "main": "https://github.com/microsoft/restler-fuzzer",
-    "telemetry": "https://github.com/microsoft/restler-fuzzer/tree/main#data-collection",
+    "telemetry": "https://github.com/microsoft/restler-fuzzer/blob/main/docs/user-guide/Telemetry.md",
     "privacy": "https://privacy.microsoft.com/en-us/privacystatement"
   },
   "telemetry": [

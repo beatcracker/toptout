@@ -1,6 +1,6 @@
 {
   "id": "vscode",
-  "name": "VSCode",
+  "name": "Visual Studio Code",
   "executable_name": [
     "code"
   ],
@@ -9,13 +9,49 @@
   "description": "Visual Studio Code collects telemetry data, which is used to help understand how to improve the product.",
   "links": {
     "main": "https://code.visualstudio.com/",
-    "telemetry": "https://code.visualstudio.com/docs/getstarted/telemetry",
+    "telemetry": "https://code.visualstudio.com/docs/configure/telemetry",
     "privacy": "https://go.microsoft.com/fwlink/?LinkID=528096"
   },
   "telemetry": [
     {
+      "id": "telemetry-level",
+      "name": "Usage, error and crash telemetry",
+      "description": "Set telemetry.telemetryLevel to off. Restart VS Code to fully disable crash reporting.",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": true
+      },
+      "links": {
+        "main": "https://code.visualstudio.com/docs/configure/telemetry"
+      },
+      "target": {
+        "json_file": {
+          "scope": {
+            "user": {
+              "path": {
+                "linux": "$HOME/.config/Code/User/settings.json",
+                "macos": "$HOME/Library/Application Support/Code/User/settings.json",
+                "windows": "%APPDATA%\\Code\\User\\settings.json"
+              },
+              "selector": {
+                "dasel": ".telemetry\\.telemetryLevel",
+                "json_pointer": "/telemetry.telemetryLevel"
+              },
+              "value": {
+                "opt_out": "off",
+                "opt_in": null
+              },
+              "display_value": "{\"telemetry.telemetryLevel\":\"off\"}"
+            }
+          }
+        }
+      }
+    },
+    {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Usage data (legacy settings)",
       "description": "VS Code collects usage data that helps to debug issues, such as slow start-up times, and to prioritize new features.",
       "traits": {
         "official": true,
@@ -48,7 +84,7 @@
     },
     {
       "id": "crash-data",
-      "name": "Crash data",
+      "name": "Crash data (legacy settings)",
       "description": "VS Code collects data about any crashes that occur and sends it to Microsoft to help improve our products and services.",
       "traits": {
         "official": true,

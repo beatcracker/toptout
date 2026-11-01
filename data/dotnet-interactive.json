@@ -6,10 +6,10 @@
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "Telemetry is collected when .NET Interactive is started. Once .NET Interactive is running, we do not collect telemetry from any further user actions.",
+  "description": ".NET Interactive telemetry includes startup and CLI actions, hashed notebook package names, and notebook cell languages.",
   "links": {
     "main": "https://github.com/dotnet/interactive",
-    "telemetry": "https://github.com/dotnet/interactive/blob/main/docs/README.md#telemetry"
+    "telemetry": "https://github.com/dotnet/interactive/blob/main/README.md"
   },
   "telemetry": [
     {

@@ -3,7 +3,7 @@
   "name": "pytket",
   "category_id": "development",
   "category_name": "Development",
-  "description": "pytket features a telemetry module which can be used to keep track of pyktet usage and will provide usage analytics and error reporting at a later date. Telemetry is disabled by default.",
+  "description": "pytket features a telemetry module which can be used to keep track of pytket usage and will provide usage analytics and error reporting at a later date. Telemetry is disabled by default.",
   "links": {
     "main": "https://github.com/CQCL/pytket",
     "telemetry": "https://github.com/CQCL/pytket#telemetry",

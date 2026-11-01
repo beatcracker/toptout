@@ -6,7 +6,7 @@
   "description": "As of version 2.7.0, Stencil collects anonymous telemetry data about usage of our command line interface.",
   "links": {
     "main": "https://stenciljs.com/",
-    "telemetry": "https://stenciljs.com/telemetry",
+    "telemetry": "https://stenciljs.com/docs/telemetry",
     "privacy": "https://ionic.io/privacy"
   },
   "telemetry": [

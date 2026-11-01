@@ -9,7 +9,7 @@
   "description": "Consul makes use of a HashiCorp service called Checkpoint which is used to check for updates and critical security bulletins.",
   "links": {
     "main": "https://www.consul.io/",
-    "telemetry": "https://www.consul.io/docs/troubleshoot/faq#q-what-is-checkpoint-does-consul-call-home",
+    "telemetry": "https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_update_check",
     "privacy": "https://hashicorp.com/privacy"
   },
   "telemetry": [
@@ -17,14 +17,14 @@
       "id": "update-check",
       "name": "Update check",
       "description": "Disables automatic checking for security bulletins and new version releases. This is disabled in Consul Enterprise.",
-      "links": {
-        "main": "https://www.consul.io/docs/agent/options#disable_update_check"
-      },
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
+      },
+      "links": {
+        "main": "https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_update_check"
       },
       "target": {
         "env": {
@@ -40,58 +40,36 @@
             }
           }
         },
-        "json_file": {
-          "scope": {
-            "user": {
-              "path": {
-                "default": "some-dir/example.json"
-              },
-              "selector": {
-                "dasel": ".disable_update_check",
-                "json_pointer": "/disable_update_check"
-              },
-              "value": {
-                "opt_out": true,
-                "opt_in": false
-              },
-              "display_value": "{\"disable_update_check\":true}"
-            }
+        "noop": [
+          {
+            "name": "Disable agent update checks",
+            "description": "Set `disable_update_check` to `true` in the Consul agent's configuration.",
+            "link": "https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_update_check"
           }
-        }
+        ]
       }
     },
     {
       "id": "update-check-signature",
       "name": "Update check signature",
       "description": "Disables providing an anonymous signature for de-duplication with the update check",
-      "links": {
-        "main": "https://www.consul.io/docs/agent/options#disable_anonymous_signature"
-      },
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
       },
+      "links": {
+        "main": "https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_anonymous_signature"
+      },
       "target": {
-        "json_file": {
-          "scope": {
-            "user": {
-              "path": {
-                "default": "some-dir/example.json"
-              },
-              "selector": {
-                "dasel": ".disable_anonymous_signature",
-                "json_pointer": "/disable_anonymous_signature"
-              },
-              "value": {
-                "opt_out": true,
-                "opt_in": false
-              },
-              "display_value": "{\"disable_anonymous_signature\":true}"
-            }
+        "noop": [
+          {
+            "name": "Suppress the anonymous signature",
+            "description": "Set `disable_anonymous_signature` to `true` in the Consul agent's configuration.",
+            "link": "https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_anonymous_signature"
           }
-        }
+        ]
       }
     }
   ]

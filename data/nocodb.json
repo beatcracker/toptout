@@ -6,7 +6,7 @@
   "description": "NocoDB collects telemetry.",
   "links": {
     "main": "https://www.nocodb.com/",
-    "telemetry": "https://github.com/nocodb/nocodb/blob/master/README.md#environment-variables"
+    "telemetry": "https://nocodb.com/docs/self-hosting/environment-variables"
   },
   "telemetry": [
     {
@@ -27,6 +27,31 @@
               },
               "value": {
                 "opt_out": "1",
+                "opt_in": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "error-reports",
+      "name": "Sentry error reports",
+      "traits": {
+        "official": true,
+        "usage_data": false,
+        "update_check": false,
+        "error_report": true
+      },
+      "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "NC_DISABLE_ERR_REPORTS"
+              },
+              "value": {
+                "opt_out": "true",
                 "opt_in": null
               }
             }

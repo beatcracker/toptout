@@ -14,14 +14,14 @@
       "id": "usage-data",
       "name": "Usage data",
       "description": "ImageGear for C and C++",
-      "links": {
-        "main": "https://help.accusoft.com/ImageGear/v18.8/Linux/Installation.html"
-      },
       "traits": {
         "official": false,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://help.accusoft.com/ImageGear/v18.8/Linux/Installation.html"
       },
       "target": {
         "env": {

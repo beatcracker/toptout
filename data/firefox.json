@@ -66,26 +66,6 @@
         "main": "https://github.com/mozilla/policy-templates/blob/master/README.md"
       },
       "target": {
-        "json_file": {
-          "scope": {
-            "machine": {
-              "path": {
-                "linux": "distribution/policies.json",
-                "macos": "/Applications/Firefox.app/Contents/Resources/distribution/policies.json",
-                "windows": "distribution\\policies.json"
-              },
-              "selector": {
-                "dasel": ".policies.DisableTelemetry",
-                "json_pointer": "/policies/DisableTelemetry"
-              },
-              "value": {
-                "opt_out": true,
-                "opt_in": false
-              },
-              "display_value": "{\"policies\":{\"DisableTelemetry\":true}}"
-            }
-          }
-        },
         "exec": {
           "scope": {
             "machine": {
@@ -130,6 +110,26 @@
                 "opt_out": "1",
                 "opt_in": "0"
               }
+            }
+          }
+        },
+        "json_file": {
+          "scope": {
+            "machine": {
+              "path": {
+                "linux": "distribution/policies.json",
+                "macos": "/Applications/Firefox.app/Contents/Resources/distribution/policies.json",
+                "windows": "distribution\\policies.json"
+              },
+              "selector": {
+                "dasel": ".policies.DisableTelemetry",
+                "json_pointer": "/policies/DisableTelemetry"
+              },
+              "value": {
+                "opt_out": true,
+                "opt_in": false
+              },
+              "display_value": "{\"policies\":{\"DisableTelemetry\":true}}"
             }
           }
         }

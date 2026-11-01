@@ -6,15 +6,16 @@
   ],
   "category_id": "vscode-extension",
   "category_name": "VSCode extension",
-  "description": "PrintCode records product usage with Google Analytics.",
+  "description": "PrintCode can include Google Analytics in the HTML it generates for printed pages.",
   "links": {
     "main": "https://marketplace.visualstudio.com/items?itemName=nobuhito.printcode",
-    "telemetry": "https://github.com/nobuhito/vscode.printcode/blob/master/README.md#configuration-options"
+    "telemetry": "https://github.com/nobuhito/vscode.printcode/blob/master/README.md"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Generated page Google Analytics",
+      "description": "Disables inclusion of Google Analytics in generated print pages.",
       "traits": {
         "official": true,
         "usage_data": true,

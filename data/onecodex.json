@@ -13,13 +13,13 @@
   },
   "telemetry": [
     {
-      "id": "usage-data",
-      "name": "Usage data",
+      "id": "error-reports",
+      "name": "Error reports",
       "traits": {
         "official": false,
-        "usage_data": true,
+        "usage_data": false,
         "update_check": false,
-        "error_report": false
+        "error_report": true
       },
       "target": {
         "env": {

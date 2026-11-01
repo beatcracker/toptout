@@ -16,13 +16,13 @@
     {
       "id": "usage-data",
       "name": "Usage data",
+      "description": "The user's decision is stored at core.telemetryConsent. The three possible values are `undecided`, `no` and `limited`. The intent is that consent is given if and only if limited is chosen.",
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
       },
-      "description": "The user's decision is stored at core.telemetryConsent. The three possible values are `undecided`, `no` and `limited`. The intent is that consent is given if and only if limited is chosen.",
       "target": {
         "plain_file": {
           "scope": {
@@ -48,13 +48,13 @@
     {
       "id": "update-check",
       "name": "Update check",
+      "description": "\"Automatically Update\" is enabled by default in Core Settings of the Settings View, which will allow Atom to check for updates automatically.",
       "traits": {
         "official": true,
         "usage_data": false,
         "update_check": true,
         "error_report": false
       },
-      "description": "\"Automatically Update\" is enabled by default in Core Settings of the Settings View, which will allow Atom to check for updates automatically.",
       "target": {
         "plain_file": {
           "scope": {

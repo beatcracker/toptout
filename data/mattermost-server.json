@@ -9,7 +9,7 @@
   "description": "As described in the privacy policy in each Mattermost server, telemetry data optionally shared from your Mattermost servers is used to identify security and reliability issues, to analyze and fix software problems, to help improve the quality of Mattermost software and related services, and to make design decisions for future releases.",
   "links": {
     "main": "https://mattermost.com/",
-    "telemetry": "https://docs.mattermost.com/manage/telemetry.html",
+    "telemetry": "https://docs.mattermost.com/administration-guide/manage/telemetry",
     "privacy": "https://about.mattermost.com/default-privacy-policy/"
   },
   "telemetry": [
@@ -23,8 +23,8 @@
         "error_report": true
       },
       "links": {
-        "main": "https://docs.mattermost.com/manage/telemetry.html#error-and-diagnostics-reporting-feature",
-        "telemetry": "https://github.com/mattermost/mattermost-server/issues/9466"
+        "main": "https://docs.mattermost.com/administration-guide/manage/telemetry",
+        "telemetry": "https://github.com/mattermost/mattermost/issues/9466"
       },
       "target": {
         "env": {
@@ -52,8 +52,8 @@
         "error_report": false
       },
       "links": {
-        "main": "https://docs.mattermost.com/manage/telemetry.html#security-update-check-feature",
-        "telemetry": "https://github.com/mattermost/mattermost-server/issues/9466"
+        "main": "https://docs.mattermost.com/administration-guide/manage/telemetry",
+        "telemetry": "https://github.com/mattermost/mattermost/issues/9466"
       },
       "target": {
         "env": {
@@ -69,6 +69,25 @@
             }
           }
         }
+      }
+    },
+    {
+      "id": "usage-data",
+      "name": "Self-hosted usage telemetry",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "target": {
+        "noop": [
+          {
+            "name": "Disable self-hosted telemetry",
+            "description": "In the self-hosted System Console, disable telemetry sharing. Cloud administrators cannot disable this collection.",
+            "link": "https://docs.mattermost.com/administration-guide/manage/telemetry"
+          }
+        ]
       }
     }
   ]
