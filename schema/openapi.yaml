@@ -84,7 +84,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: toptout.schema.json#/definitions/Toptout
+                  $ref: toptout.schema.json#/$defs/Toptout
         '404':
           description: Resource not found
           content:
@@ -118,7 +118,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: toptout.schema.json#/definitions/Toptout
+                $ref: toptout.schema.json#/$defs/Toptout
         '404':
           description: Resource not found
           content:
@@ -154,7 +154,7 @@ paths:
               schema:
                 type: array
                 items:
-                  $ref: toptout.schema.json#/definitions/Toptout
+                  $ref: toptout.schema.json#/$defs/Toptout
         '404':
           description: Resource not found
           content:

@@ -1,7 +1,7 @@
 {
     "$schema": "https://json-schema.org/draft/2020-12/schema",
-    "$ref": "#/definitions/Toptout",
-    "definitions": {
+    "$ref": "#/$defs/Toptout",
+    "$defs": {
         "Toptout": {
             "title": "Toptout",
             "description": "Toptout data file schema. Describes application telemetry channels.",
@@ -26,11 +26,6 @@
                         "pattern": "^\\S+(\\s+\\S+)*$"
                     }
                 },
-                "description": {
-                    "type": "string",
-                    "pattern": "^\\S+(\\s+\\S+)*$",
-                    "description": "Short description of the collected telemetry. Usually copied from the product's documentation. No leading/trailing whitespace allowed."
-                },
                 "category_id": {
                     "type": "string",
                     "pattern": "^[a-z0-9-]+$",
@@ -41,14 +36,19 @@
                     "pattern": "^\\S+(\\s+\\S+)*$",
                     "description": "Friendly category name. The README generator uses it to group products. No leading/trailing whitespace allowed. Example: Development."
                 },
+                "description": {
+                    "type": "string",
+                    "pattern": "^\\S+(\\s+\\S+)*$",
+                    "description": "Short description of the collected telemetry. Usually copied from the product's documentation. No leading/trailing whitespace allowed."
+                },
                 "links": {
-                    "$ref": "#/definitions/Links"
+                    "$ref": "#/$defs/Links"
                 },
                 "telemetry": {
                     "type": "array",
                     "description": "Telemetry channels list. Contains name and optionally description and opt-in/out methods. Optional, since you may wish to add a product that contains telemetry but doesn't provide a way to control it.",
                     "items": {
-                        "$ref": "#/definitions/Telemetry"
+                        "$ref": "#/$defs/Telemetry"
                     }
                 }
             },
@@ -106,19 +106,19 @@
                     "pattern": "^\\S+(\\s+\\S+)*$",
                     "description": "Friendly name of the channel. No leading/trailing whitespace allowed. Example: Usage data."
                 },
-                "traits": {
-                    "$ref": "#/definitions/Traits"
-                },
                 "description": {
                     "type": "string",
                     "pattern": "^\\S+(\\s+\\S+)*$",
                     "description": "Optional description. Example: Disable usage data reporting."
                 },
+                "traits": {
+                    "$ref": "#/$defs/Traits"
+                },
                 "links": {
-                    "$ref": "#/definitions/Links"
+                    "$ref": "#/$defs/Links"
                 },
                 "target": {
-                    "$ref": "#/definitions/Target"
+                    "$ref": "#/$defs/Target"
                 }
             },
             "required": [
@@ -133,38 +133,38 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+                "env": {
+                    "$ref": "#/$defs/Env"
+                },
+                "exec": {
+                    "$ref": "#/$defs/Exec"
+                },
+                "registry": {
+                    "$ref": "#/$defs/Registry"
+                },
+                "ini_file": {
+                    "$ref": "#/$defs/INIFile"
+                },
+                "json_file": {
+                    "$ref": "#/$defs/JSONFile"
+                },
+                "plain_file": {
+                    "$ref": "#/$defs/PlainFile"
+                },
+                "toml_file": {
+                    "$ref": "#/$defs/TOMLFile"
+                },
+                "xml_file": {
+                    "$ref": "#/$defs/XMLFile"
+                },
+                "yaml_file": {
+                    "$ref": "#/$defs/YAMLFile"
+                },
                 "noop": {
                     "type": "array",
                     "items": {
-                        "$ref": "#/definitions/Noop"
+                        "$ref": "#/$defs/Noop"
                     }
-                },
-                "env": {
-                    "$ref": "#/definitions/Env"
-                },
-                "exec": {
-                    "$ref": "#/definitions/Exec"
-                },
-                "registry": {
-                    "$ref": "#/definitions/Registry"
-                },
-                "ini_file": {
-                    "$ref": "#/definitions/INIFile"
-                },
-                "json_file": {
-                    "$ref": "#/definitions/JSONFile"
-                },
-                "plain_file": {
-                    "$ref": "#/definitions/PlainFile"
-                },
-                "toml_file": {
-                    "$ref": "#/definitions/TOMLFile"
-                },
-                "xml_file": {
-                    "$ref": "#/definitions/XMLFile"
-                },
-                "yaml_file": {
-                    "$ref": "#/definitions/YAMLFile"
                 }
             },
             "anyOf": [
@@ -232,15 +232,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/EnvProperties",
+                            "$ref": "#/$defs/EnvProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/EnvProperties",
+                            "$ref": "#/$defs/EnvProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/EnvProperties",
+                            "$ref": "#/$defs/EnvProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -274,10 +274,10 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "value": {
-                    "$ref": "#/definitions/StringValue"
+                    "$ref": "#/$defs/StringValue"
                 }
             },
             "required": [
@@ -297,15 +297,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/ExecProperties",
+                            "$ref": "#/$defs/ExecProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/ExecProperties",
+                            "$ref": "#/$defs/ExecProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/ExecProperties",
+                            "$ref": "#/$defs/ExecProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -339,10 +339,10 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "value": {
-                    "$ref": "#/definitions/StringArrayValue"
+                    "$ref": "#/$defs/StringArrayValue"
                 }
             },
             "required": [
@@ -362,15 +362,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/INIFileProperties",
+                            "$ref": "#/$defs/INIFileProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/INIFileProperties",
+                            "$ref": "#/$defs/INIFileProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/INIFileProperties",
+                            "$ref": "#/$defs/INIFileProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -404,16 +404,17 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "selector": {
-                    "$ref": "#/definitions/INIFileSelector"
+                    "$ref": "#/$defs/INIFileSelector"
                 },
                 "value": {
-                    "$ref": "#/definitions/StringValue"
+                    "$ref": "#/$defs/StringValue"
                 },
                 "display_value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator."
                 }
             },
             "required": [
@@ -435,15 +436,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/JSONFileProperties",
+                            "$ref": "#/$defs/JSONFileProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/JSONFileProperties",
+                            "$ref": "#/$defs/JSONFileProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/JSONFileProperties",
+                            "$ref": "#/$defs/JSONFileProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -477,16 +478,17 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "selector": {
-                    "$ref": "#/definitions/JSONFileSelector"
+                    "$ref": "#/$defs/JSONFileSelector"
                 },
                 "value": {
-                    "$ref": "#/definitions/RichValue"
+                    "$ref": "#/$defs/RichValue"
                 },
                 "display_value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator."
                 }
             },
             "required": [
@@ -508,15 +510,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/PlainFileProperties",
+                            "$ref": "#/$defs/PlainFileProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/PlainFileProperties",
+                            "$ref": "#/$defs/PlainFileProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/PlainFileProperties",
+                            "$ref": "#/$defs/PlainFileProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -550,16 +552,19 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "selector": {
-                    "$ref": "#/definitions/PlainFileSelector"
+                    "$ref": "#/$defs/PlainFileSelector",
+                    "description": "Regular expression matching the text to replace in the plaintext file."
                 },
                 "value": {
-                    "$ref": "#/definitions/StringValue"
+                    "$ref": "#/$defs/StringValue",
+                    "description": "Complete replacement text for the selected match, when a value is provided."
                 },
                 "display_value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator."
                 }
             },
             "required": [
@@ -581,15 +586,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/TOMLFileProperties",
+                            "$ref": "#/$defs/TOMLFileProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/TOMLFileProperties",
+                            "$ref": "#/$defs/TOMLFileProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/TOMLFileProperties",
+                            "$ref": "#/$defs/TOMLFileProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -623,16 +628,17 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "selector": {
-                    "$ref": "#/definitions/TOMLFileSelector"
+                    "$ref": "#/$defs/TOMLFileSelector"
                 },
                 "value": {
-                    "$ref": "#/definitions/RichValue"
+                    "$ref": "#/$defs/RichValue"
                 },
                 "display_value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator."
                 }
             },
             "required": [
@@ -654,15 +660,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/XMLFileProperties",
+                            "$ref": "#/$defs/XMLFileProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/XMLFileProperties",
+                            "$ref": "#/$defs/XMLFileProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/XMLFileProperties",
+                            "$ref": "#/$defs/XMLFileProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -696,16 +702,17 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "selector": {
-                    "$ref": "#/definitions/XMLFileSelector"
+                    "$ref": "#/$defs/XMLFileSelector"
                 },
                 "value": {
-                    "$ref": "#/definitions/RichValue"
+                    "$ref": "#/$defs/RichValue"
                 },
                 "display_value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator."
                 }
             },
             "required": [
@@ -727,15 +734,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/YAMLFileProperties",
+                            "$ref": "#/$defs/YAMLFileProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/YAMLFileProperties",
+                            "$ref": "#/$defs/YAMLFileProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/YAMLFileProperties",
+                            "$ref": "#/$defs/YAMLFileProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -769,16 +776,17 @@
             "additionalProperties": false,
             "properties": {
                 "path": {
-                    "$ref": "#/definitions/Path"
+                    "$ref": "#/$defs/Path"
                 },
                 "selector": {
-                    "$ref": "#/definitions/YAMLFileSelector"
+                    "$ref": "#/$defs/YAMLFileSelector"
                 },
                 "value": {
-                    "$ref": "#/definitions/RichValue"
+                    "$ref": "#/$defs/RichValue"
                 },
                 "display_value": {
-                    "type": "string"
+                    "type": "string",
+                    "description": "Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator."
                 }
             },
             "required": [
@@ -800,15 +808,15 @@
                     "additionalProperties": false,
                     "properties": {
                         "machine": {
-                            "$ref": "#/definitions/RegistryProperties",
+                            "$ref": "#/$defs/RegistryProperties",
                             "description": "Configures telemetry channel for all users of the computer."
                         },
                         "user": {
-                            "$ref": "#/definitions/RegistryProperties",
+                            "$ref": "#/$defs/RegistryProperties",
                             "description": "Configures telemetry channel for current user of the computer."
                         },
                         "process": {
-                            "$ref": "#/definitions/RegistryProperties",
+                            "$ref": "#/$defs/RegistryProperties",
                             "description": "Configures telemetry channel for process only."
                         }
                     },
@@ -879,7 +887,8 @@
                     ]
                 },
                 "value": {
-                    "$ref": "#/definitions/StringValue"
+                    "$ref": "#/$defs/StringValue",
+                    "description": "Registry values are strings. Use decimal strings for REG_DWORD, REG_DWORD_BIG_ENDIAN, and REG_QWORD; hexadecimal byte strings for REG_BINARY (e.g. 466f6f426172)."
                 }
             },
             "required": [
@@ -892,7 +901,7 @@
         },
         "Noop": {
             "title": "Noop",
-            "description": "\"No operation\". Use this for links to third-party telemetry configuration tools, that are not supported by this schema.",
+            "description": "Manual opt-out instructions or links to external configuration tools for actions not represented by a structured target.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -901,16 +910,16 @@
                     "pattern": "^\\S+(\\s+\\S+)*$",
                     "description": "Friendly name. No leading/trailing whitespace allowed."
                 },
+                "description": {
+                    "type": "string",
+                    "pattern": "^\\S+(\\s+\\S+)*$",
+                    "description": "Human-readable instructions; Markdown is supported. No leading/trailing whitespace allowed."
+                },
                 "link": {
                     "type": "string",
                     "format": "uri",
                     "pattern": "^https?:\\/\\/\\S+$",
                     "description": "Link to website. Example: https://example.com."
-                },
-                "description": {
-                    "type": "string",
-                    "pattern": "^\\S+(\\s+\\S+)*$",
-                    "description": "Friendly description. No leading/trailing whitespace allowed."
                 }
             },
             "required": [
@@ -925,6 +934,10 @@
             "type": "object",
             "additionalProperties": false,
             "properties": {
+                "default": {
+                    "type": "string",
+                    "description": "if no OS-specific path is specified, this one should be used."
+                },
                 "linux": {
                     "type": "string",
                     "description": "This path should be used on Linux."
@@ -936,10 +949,6 @@
                 "windows": {
                     "type": "string",
                     "description": "This path should be used on Windows."
-                },
-                "default": {
-                    "type": "string",
-                    "description": "if no OS-specific path is specified, this one should be used."
                 }
             },
             "anyOf": [
@@ -1025,7 +1034,7 @@
         },
         "RichValue": {
             "title": "RichValue",
-            "description": "Opt-in/out values for JSON and other targets that can use non-string values (e.g.: object/number/boolean/null)",
+            "description": "Opt-in/out scalar values for JSON and other structured configuration targets (string, number, boolean, or null).",
             "type": "object",
             "additionalProperties": false,
             "properties": {
@@ -1105,12 +1114,12 @@
         },
         "INIFileSelector": {
             "title": "INIFileSelector",
-            "description": "Describes selector used to configure telemetry channel in application INI configuration file.",
+            "description": "Dasel selector for a setting in an INI file. INI syntax can be treated as TOML with adjustments.",
             "type": "object",
             "additionalProperties": false,
             "properties": {
                 "dasel": {
-                    "$ref": "#/definitions/Dasel"
+                    "$ref": "#/$defs/Dasel"
                 }
             },
             "required": [
@@ -1124,10 +1133,10 @@
             "additionalProperties": false,
             "properties": {
                 "dasel": {
-                    "$ref": "#/definitions/Dasel"
+                    "$ref": "#/$defs/Dasel"
                 },
                 "json_pointer": {
-                    "$ref": "#/definitions/JSONPointer"
+                    "$ref": "#/$defs/JSONPointer"
                 }
             },
             "required": [
@@ -1142,7 +1151,7 @@
             "additionalProperties": false,
             "properties": {
                 "regex": {
-                    "$ref": "#/definitions/Regex"
+                    "$ref": "#/$defs/Regex"
                 }
             },
             "required": [
@@ -1156,7 +1165,7 @@
             "additionalProperties": false,
             "properties": {
                 "dasel": {
-                    "$ref": "#/definitions/Dasel"
+                    "$ref": "#/$defs/Dasel"
                 }
             },
             "required": [
@@ -1170,10 +1179,10 @@
             "additionalProperties": false,
             "properties": {
                 "dasel": {
-                    "$ref": "#/definitions/Dasel"
+                    "$ref": "#/$defs/Dasel"
                 },
                 "xpath": {
-                    "$ref": "#/definitions/XPath"
+                    "$ref": "#/$defs/XPath"
                 }
             },
             "required": [
@@ -1188,7 +1197,7 @@
             "additionalProperties": false,
             "properties": {
                 "dasel": {
-                    "$ref": "#/definitions/Dasel"
+                    "$ref": "#/$defs/Dasel"
                 }
             },
             "required": [
