@@ -18,3 +18,7 @@ jobs:
         run: mise run check
       - name: Generate content
         run: mise run build content api
+      - name: Verify generated content is committed
+        run: |
+          git add -A -- README.md examples docs/api docs/api-docs/openapi.yaml
+          git diff --cached --exit-code -- README.md examples docs/api docs/api-docs/openapi.yaml
