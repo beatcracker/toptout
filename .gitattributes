@@ -1,28 +1,5 @@
-# Media
+# Normalize detected text and always check out with LF.
+* text=auto eol=lf
 
+# Binary assets.
 *.png binary
-
-# Stuff that really matters
-
-*.json text eol=lf
-*.md   text eol=lf
-*.ps1  text eol=lf
-*.toml text eol=lf
-
-# Generated
-*.html  text eol=lf
-*.sh    text eol=lf
-
-# GitHub
-
-*.nojekyll text eol=lf
-*.yaml     text eol=lf
-*.yml      text eol=lf
-
-# Root files
-
-.editorconfig  text eol=lf
-.gitattributes text eol=lf
-.gitignore     text eol=lf
-LICENSE        text eol=lf
-

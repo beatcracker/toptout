@@ -19,7 +19,6 @@ biome_config = ".config/biome.json"
 rumdl_config = ".config/rumdl.toml"
 taplo_config = ".config/taplo.toml"
 toml_glob = "**/*.toml"
-editorconfig_exclude = '^docs/api/|^README[.]md$|^examples/toptout_|^docs/api-docs/openapi[.]yaml$|^mise[.]lock$|^[.]mise/|^[.]vscode/toptout[.]code-snippets$'
 
 [tasks.build]
 description = "Run build.ps1 tasks"
@@ -38,6 +37,7 @@ run = [
   "rumdl fmt --config {{ vars.rumdl_config }} .",
   "taplo format --config {{ vars.taplo_config }} {{ vars.toml_glob }}",
   "pwsh -NoProfile -File build.ps1 fmt-code",
+  "editorconfig-checker -fix -disable-indent-size -format gcc",
 ]
 
 [tasks.check]
@@ -47,7 +47,7 @@ run = [
   "rumdl check --config {{ vars.rumdl_config }} .",
   "rumdl fmt --check --config {{ vars.rumdl_config }} .",
   "taplo format --check --config {{ vars.taplo_config }} {{ vars.toml_glob }}",
-  'editorconfig-checker -disable-insert-final-newline -disable-indent-size -exclude "{{ vars.editorconfig_exclude }}"',
+  "editorconfig-checker -disable-indent-size -format gcc",
   "actionlint -shellcheck=",
   "pwsh -NoProfile -File build.ps1 test api-schema-lint",
 ]

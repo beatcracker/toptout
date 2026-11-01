@@ -60,7 +60,7 @@ def main():
         if serialized(before) != serialized(after):
             offenders.append(source.name)
             if args.fix:
-                source.write_text(json.dumps(after, indent=4), encoding="utf-8")
+                source.write_text(json.dumps(after, indent=4) + "\n", encoding="utf-8")
 
     if offenders:
         verb = "Reordered" if args.fix else "Incorrect property order"

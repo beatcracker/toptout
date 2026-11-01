@@ -190,11 +190,36 @@ task test -Jobs @(
     'test-code-format'
     'test-data'
     'test-data-order'
+    'test-text-eof'
 )
 
 task clean {
     Write-Build Yellow 'Clearing local package directory'
     Remove-BuildItem $PackageDirPath
+}
+
+task test-text-eof {
+    # EditorConfig checks for a final newline, but not for excess blank lines at EOF.
+    $entries = (& git -C $BuildRoot ls-files --eol -z) -split "`0"
+    if ($LASTEXITCODE -ne 0) { throw 'Could not list tracked files' }
+
+    $violations = @(
+        foreach ($entry in $entries) {
+            if (-not $entry -or $entry.StartsWith('i/-text ')) { continue }
+
+            $path = ($entry -split "`t", 2)[1]
+            $bytes = [IO.File]::ReadAllBytes([IO.Path]::Combine($BuildRoot, $path))
+            if ($bytes.Length -eq 0) { continue }
+
+            if ($bytes[-1] -ne 10 -or ($bytes.Length -gt 1 -and $bytes[-2] -eq 10)) {
+                $path
+            }
+        }
+    )
+
+    if ($violations.Count) {
+        throw "Expected exactly one final LF: $($violations -join ', ')"
+    }
 }
 
 task test-schema {
@@ -444,6 +469,19 @@ task content-shell {
     }
 }
 
+function Write-ApiJson {
+    param(
+        [Parameter(Mandatory, ValueFromPipeline)]
+        [string]$InputObject,
+        [Parameter(Mandatory)]
+        [string]$LiteralPath
+    )
+
+    process {
+        [IO.File]::WriteAllText($LiteralPath, $InputObject + $LF, [Text.UTF8Encoding]::new($false))
+    }
+}
+
 task api-json {
     . "$BuildRoot/helpers/common.ps1"
 
@@ -472,17 +510,17 @@ task api-json {
     Write-Build White '  category/'
     New-Item -Path "$ApiDir/category" -ItemType Directory > $null
     $data.category_id | Sort-Object -Unique | ConvertTo-Json -Depth 100 -Compress |
-    Out-File -LiteralPath "$ApiDir/category/index.json" -Encoding utf8NoBOM -NoNewline -Force
+    Write-ApiJson -LiteralPath "$ApiDir/category/index.json"
 
     Write-Build White '  id/'
     New-Item -Path "$ApiDir/id" -ItemType Directory > $null
     @($data.id) | ConvertTo-Json -Depth 100 -Compress |
-    Out-File -LiteralPath "$ApiDir/id/index.json" -Encoding utf8NoBOM -NoNewline -Force
+    Write-ApiJson -LiteralPath "$ApiDir/id/index.json"
 
     Write-Build White '  telemetry/'
     New-Item -Path "$ApiDir/telemetry" -ItemType Directory > $null
     ConvertTo-Json -InputObject @($data) -Depth 100 -Compress |
-    Out-File -LiteralPath "$ApiDir/telemetry/index.json" -Encoding utf8NoBOM -NoNewline -Force
+    Write-ApiJson -LiteralPath "$ApiDir/telemetry/index.json"
 
     Write-Build White '  telemetry/id/'
     $data | ForEach-Object {
@@ -492,7 +530,7 @@ task api-json {
         New-Item -Path "$ApiDir/telemetry/id/$id" -ItemType Directory > $null
 
         $_ | ConvertTo-Json -Depth 100 -Compress |
-        Out-File -LiteralPath "$ApiDir/telemetry/id/$id/index.json" -Encoding utf8NoBOM -NoNewline -Force
+        Write-ApiJson -LiteralPath "$ApiDir/telemetry/id/$id/index.json"
     }
 
     Write-Build White '  telemetry/category/'
@@ -504,7 +542,7 @@ task api-json {
         New-Item -Path "$ApiDir/telemetry/category/$category_id" -ItemType Directory > $null
 
         ConvertTo-Json -InputObject @($_.Group) -Depth 100 -Compress |
-        Out-File -LiteralPath "$ApiDir/telemetry/category/$category_id/index.json" -Encoding utf8NoBOM -NoNewline -Force
+        Write-ApiJson -LiteralPath "$ApiDir/telemetry/category/$category_id/index.json"
     }
 }
 

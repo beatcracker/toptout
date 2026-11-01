@@ -25,7 +25,7 @@
   "json": {
     "formatter": {
       "expand": "always",
-      "trailingNewline": false
+      "trailingNewline": true
     }
   },
   "yaml": {
@@ -50,17 +50,6 @@
       ],
       "formatter": {
         "indentWidth": 4
-      }
-    },
-    {
-      "includes": [
-        ".devcontainer/*.json",
-        ".config/biome.json"
-      ],
-      "json": {
-        "formatter": {
-          "trailingNewline": true
-        }
       }
     }
   ]
