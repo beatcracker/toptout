@@ -1,0 +1,71 @@
+{
+  "id": "pnp-powershell-legacy",
+  "name": "PnP PowerShell (before v3.4.2)",
+  "category_id": "devops",
+  "category_name": "DevOps",
+  "description": "Prior to v3.4.2, PnP PowerShell reported cmdlet usage and version information. Telemetry collection ended on September 4, 2026.",
+  "links": {
+    "main": "https://pnp.github.io/powershell/",
+    "telemetry": "https://pnp.github.io/powershell/articles/telemetry.html"
+  },
+  "telemetry": [
+    {
+      "id": "usage-data",
+      "name": "Usage data",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "links": {
+        "main": "https://pnp.github.io/powershell/articles/telemetry.html"
+      },
+      "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "PNPPOWERSHELL_DISABLETELEMETRY"
+              },
+              "value": {
+                "opt_out": "true",
+                "opt_in": "false"
+              }
+            }
+          }
+        },
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "pwsh",
+                "windows": "powershell"
+              },
+              "value": {
+                "opt_out": [
+                  "-NoLogo",
+                  "-NoProfile",
+                  "-NonInteractive",
+                  "-ExecutionPolicy",
+                  "Bypass",
+                  "-Command",
+                  "Import-Module PnP.PowerShell -ErrorAction Stop ; Disable-PnPPowerShellTelemetry -Force -ErrorAction Stop"
+                ],
+                "opt_in": [
+                  "-NoLogo",
+                  "-NoProfile",
+                  "-NonInteractive",
+                  "-ExecutionPolicy",
+                  "Bypass",
+                  "-Command",
+                  "Import-Module PnP.PowerShell -ErrorAction Stop ; Enable-PnPPowerShellTelemetry -Force -ErrorAction Stop"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

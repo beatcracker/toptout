@@ -1,0 +1,81 @@
+{
+  "id": "webiny-pre-v5",
+  "name": "Webiny (before v5)",
+  "executable_name": [
+    "webiny"
+  ],
+  "category_id": "development",
+  "category_name": "Development",
+  "description": "By default, Webiny collects anonymous usage information, which is exclusively used for improving the product and understanding usage patterns.",
+  "links": {
+    "main": "https://www.webiny.com/",
+    "telemetry": "https://www.webiny.com/telemetry/",
+    "privacy": "https://www.webiny.com/privacy-policy"
+  },
+  "telemetry": [
+    {
+      "id": "usage-data-env",
+      "name": "Usage data (legacy frontend)",
+      "description": "For legacy React frontends, set REACT_APP_WEBINY_TELEMETRY=false at frontend build time. This is not a current Webiny CLI or backend-wide telemetry override.",
+      "traits": {
+        "official": false,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "links": {
+        "main": "https://raw.githubusercontent.com/webiny/webiny-js/0240c2000d1743160c601ae4ce40dd2f949d4d07/packages/telemetry/react.js"
+      },
+      "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "REACT_APP_WEBINY_TELEMETRY"
+              },
+              "value": {
+                "opt_out": "false",
+                "opt_in": null
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "usage-data-exec",
+      "name": "Usage data (legacy CLI)",
+      "description": "The 3.2.0 CLI supports disable-tracking and enable-tracking. Newer versions use disable-telemetry.",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "links": {
+        "main": "https://unpkg.com/@webiny/cli@3.2.0/cli.js"
+      },
+      "target": {
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "yarn"
+              },
+              "value": {
+                "opt_out": [
+                  "webiny",
+                  "disable-tracking"
+                ],
+                "opt_in": [
+                  "webiny",
+                  "enable-tracking"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

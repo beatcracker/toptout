@@ -1,0 +1,45 @@
+{
+  "id": "hookdeck-cli-pre-v2",
+  "name": "Hookdeck CLI (before v2)",
+  "executable_name": [
+    "hookdeck"
+  ],
+  "category_id": "cloud",
+  "category_name": "Cloud",
+  "description": "Historical Hookdeck CLI versions could include telemetry in client requests.",
+  "links": {
+    "main": "https://hookdeck.com/",
+    "telemetry": "https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go",
+    "privacy": "https://hookdeck.com/terms"
+  },
+  "telemetry": [
+    {
+      "id": "usage-data",
+      "name": "Usage data (historical)",
+      "traits": {
+        "official": false,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "links": {
+        "main": "https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go"
+      },
+      "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "HOOKDECK_CLI_TELEMETRY_OPTOUT"
+              },
+              "value": {
+                "opt_out": "ANY_VALUE",
+                "opt_in": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

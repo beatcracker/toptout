@@ -1,38 +1,54 @@
 {
   "id": "hookdeck-cli",
-  "name": "Hoockdeck CLI",
+  "name": "Hookdeck CLI v2",
   "executable_name": [
     "hookdeck"
   ],
   "category_id": "cloud",
   "category_name": "Cloud",
-  "description": "Telemetry data is sent to Hookdeck.",
+  "description": "Hookdeck CLI v2 collects command usage patterns without event data or request payloads.",
   "links": {
     "main": "https://hookdeck.com/",
-    "privacy": "https://hookdeck.com/terms"
+    "telemetry": "https://hookdeck.com/blog/hookdeck-cli-v2"
   },
   "telemetry": [
     {
       "id": "usage-data",
       "name": "Usage data",
-      "links": {
-        "main": "https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go#L56-L61"
-      },
       "traits": {
-        "official": false,
+        "official": true,
         "usage_data": true,
         "update_check": false,
         "error_report": false
+      },
+      "links": {
+        "main": "https://github.com/hookdeck/hookdeck-cli/blob/c117a4d8e4e1694138f534b1aaca678e303d5413/pkg/hookdeck/client.go#L311-L324"
       },
       "target": {
         "env": {
           "scope": {
             "process": {
               "path": {
-                "default": "HOOKDECK_CLI_TELEMETRY_OPTOUT"
+                "default": "HOOKDECK_CLI_TELEMETRY_DISABLED"
               },
               "value": {
-                "opt_out": "ANY_VALUE",
+                "opt_out": "1",
+                "opt_in": null
+              }
+            }
+          }
+        },
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "hookdeck"
+              },
+              "value": {
+                "opt_out": [
+                  "telemetry",
+                  "disabled"
+                ],
                 "opt_in": null
               }
             }

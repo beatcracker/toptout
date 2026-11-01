@@ -1,6 +1,6 @@
 {
   "id": "webiny",
-  "name": "Webiny",
+  "name": "Webiny 5",
   "executable_name": [
     "webiny"
   ],
@@ -9,44 +9,13 @@
   "description": "By default, Webiny collects anonymous usage information, which is exclusively used for improving the product and understanding usage patterns.",
   "links": {
     "main": "https://www.webiny.com/",
-    "telemetry": "https://www.webiny.com/telemetry/",
+    "telemetry": "https://www.webiny.com/docs/5.x/core-development-concepts/basics/webiny-cli",
     "privacy": "https://www.webiny.com/privacy-policy"
   },
   "telemetry": [
     {
-      "id": "usage-data-env",
-      "name": "Usage data (env. var)",
-      "links": {
-        "main": "https://github.com/webiny/webiny-js/blob/0240c2000d1743160c601ae4ce40dd2f949d4d07/packages/telemetry/react.js#L9"
-      },
-      "traits": {
-        "official": false,
-        "usage_data": true,
-        "update_check": false,
-        "error_report": false
-      },
-      "target": {
-        "env": {
-          "scope": {
-            "process": {
-              "path": {
-                "default": "REACT_APP_WEBINY_TELEMETRY"
-              },
-              "value": {
-                "opt_out": "false",
-                "opt_in": null
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "usage-data-exec",
-      "name": "Usage data (command)",
-      "links": {
-        "main": "https://www.webiny.com/docs/key-topics/webiny-cli/#yarn-webiny-disable-tracking"
-      },
+      "id": "usage-data",
+      "name": "Usage data",
       "traits": {
         "official": true,
         "usage_data": true,
@@ -63,12 +32,9 @@
               "value": {
                 "opt_out": [
                   "webiny",
-                  "disable-tracking"
+                  "disable-telemetry"
                 ],
-                "opt_in": [
-                  "webiny",
-                  "enable-tracking"
-                ]
+                "opt_in": null
               }
             }
           }

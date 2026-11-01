@@ -1,0 +1,38 @@
+{
+  "id": "automated-lab-legacy",
+  "name": "AutomatedLab (legacy)",
+  "category_id": "devops",
+  "category_name": "DevOps",
+  "description": "Older AutomatedLab implementations used AUTOMATEDLAB_TELEMETRY_OPTOUT to control telemetry. The exact version range is unconfirmed.",
+  "links": {
+    "main": "https://github.com/AutomatedLab/AutomatedLab",
+    "telemetry": "https://github.com/AutomatedLab/AutomatedLab/blob/develop/Help/Wiki/About/telemetry.md"
+  },
+  "telemetry": [
+    {
+      "id": "usage-data",
+      "name": "Usage data",
+      "traits": {
+        "official": true,
+        "usage_data": true,
+        "update_check": false,
+        "error_report": false
+      },
+      "target": {
+        "env": {
+          "scope": {
+            "process": {
+              "path": {
+                "default": "AUTOMATEDLAB_TELEMETRY_OPTOUT"
+              },
+              "value": {
+                "opt_out": "1",
+                "opt_in": "0"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

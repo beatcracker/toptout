@@ -6,31 +6,31 @@
   ],
   "category_id": "database",
   "category_name": "Database",
-  "description": "The Feast maintainers use anonymous usage statistics to help shape the Feast roadmap.",
+  "description": "Feast SDK usage reporting records method calls and exceptions. Recent versions require explicit opt-in.",
   "links": {
     "main": "https://feast.dev/",
-    "telemetry": "https://docs.feast.dev/feast-on-kubernetes/advanced-1/telemetry"
+    "telemetry": "https://docs.feast.dev/v0.37-branch/reference/usage"
   },
   "telemetry": [
     {
       "id": "usage-data",
-      "name": "Usage data",
+      "name": "Usage and error reports",
       "traits": {
         "official": true,
         "usage_data": true,
         "update_check": false,
-        "error_report": false
+        "error_report": true
       },
       "target": {
         "env": {
           "scope": {
             "process": {
               "path": {
-                "default": "FEAST_TELEMETRY"
+                "default": "FEAST_USAGE"
               },
               "value": {
                 "opt_out": "False",
-                "opt_in": null
+                "opt_in": "True"
               }
             }
           }

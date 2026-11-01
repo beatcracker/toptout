@@ -1,25 +1,21 @@
 {
   "id": "prisma",
-  "name": "Prisma",
+  "name": "Prisma 8",
   "executable_name": [
     "prisma"
   ],
   "category_id": "development",
   "category_name": "Development",
-  "description": "Telemetry helps us better understand how many users are using our products and how often they are using our products.",
+  "description": "Prisma CLI telemetry can be disabled by a saved CLI preference or environment overrides.",
   "links": {
     "main": "https://www.prisma.io/",
-    "telemetry": "https://www.prisma.io/docs/concepts/more/telemetry",
+    "telemetry": "https://www.prisma.io/docs/cli/telemetry",
     "privacy": "https://pris.ly/privacy"
   },
   "telemetry": [
     {
       "id": "usage-data",
       "name": "Usage data",
-      "description": "Invocations of the prisma CLI and general usage of Studio results in data being sent to the telemetry server at https://checkpoint.prisma.io.",
-      "links": {
-        "main": "https://www.prisma.io/docs/concepts/more/telemetry#usage-data"
-      },
       "traits": {
         "official": true,
         "usage_data": true,
@@ -31,7 +27,7 @@
           "scope": {
             "process": {
               "path": {
-                "default": "CHECKPOINT_DISABLE"
+                "default": "PRISMA_DISABLE_TELEMETRY"
               },
               "value": {
                 "opt_out": "1",
@@ -39,28 +35,31 @@
               }
             }
           }
-        }
-      }
-    },
-    {
-      "id": "error-reporting",
-      "name": "Error reporting",
-      "description": "Before an error report is submitted, there will always be a prompt asking you to confirm or deny the submission of the error report!",
-      "links": {
-        "main": "https://www.prisma.io/docs/concepts/more/telemetry#error-reporting"
-      },
-      "traits": {
-        "official": true,
-        "usage_data": false,
-        "update_check": false,
-        "error_report": true
-      },
-      "target": {
+        },
+        "exec": {
+          "scope": {
+            "user": {
+              "path": {
+                "default": "prisma"
+              },
+              "value": {
+                "opt_out": [
+                  "telemetry",
+                  "disable"
+                ],
+                "opt_in": [
+                  "telemetry",
+                  "enable"
+                ]
+              }
+            }
+          }
+        },
         "noop": [
           {
-            "name": "Disable error reporting",
-            "description": "You can opt-out of data collection by responding to the interactive prompt with no.",
-            "link": "https://www.prisma.io/docs/concepts/more/telemetry#error-reporting-1"
+            "name": "Alternative environment variable",
+            "description": "Set `DO_NOT_TRACK=1` to disable telemetry for a Prisma CLI invocation.",
+            "link": "https://www.prisma.io/docs/cli/telemetry"
           }
         ]
       }
