@@ -3585,7 +3585,7 @@ Use methods described below to opt-out of this telemetry channel.
     > // in src/App.js
     > import * as React from "react";
     > import { Admin } from 'react-admin';
-    > 
+    >
     > const App = () => (
     >     <Admin disableTelemetry>
     >         // ...
@@ -5847,7 +5847,7 @@ Use methods described below to opt-out of this telemetry channel.
 1. [Usage data](https://github.com/microsoft/docs-yaml/blob/main/PRIVACY.md)
 
     > Follow the steps below to disable data collection:
-    > 
+    >
     > 1. In Visual Studio Code: _File_ > _Preferences_ > _Settings_
     > 1. Navigate to _Extensions_ > _Docs Yaml_
     > 1. Uncheck _Enable usage data and errors to be sent to an online service._
