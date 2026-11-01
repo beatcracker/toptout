@@ -215,35 +215,15 @@ components:
         - usage_data
         - update_check
         - error_report
-    Noop:
-      title: Noop
-      description: '"No operation". Use this for links to third-party telemetry configuration tools, that are not supported by this schema.'
-      type: object
-      additionalProperties: false
-      properties:
-        name:
-          type: string
-          pattern: ^\S+(\s+\S+)*$
-          description: Friendly name. No leading/trailing whitespace allowed.
-        link:
-          type: string
-          format: uri
-          pattern: ^https?:\/\/\S+$
-          description: 'Link to website. Example: https://example.com.'
-        description:
-          type: string
-          pattern: ^\S+(\s+\S+)*$
-          description: Friendly description. No leading/trailing whitespace allowed.
-      required:
-        - description
-        - link
-        - name
     Path:
       title: Path
       description: Item path. For environment variables this would be name, for files - full path.
       type: object
       additionalProperties: false
       properties:
+        default:
+          type: string
+          description: if no OS-specific path is specified, this one should be used.
         linux:
           type: string
           description: This path should be used on Linux.
@@ -253,9 +233,6 @@ components:
         windows:
           type: string
           description: This path should be used on Windows.
-        default:
-          type: string
-          description: if no OS-specific path is specified, this one should be used.
       anyOf:
         - required:
             - default
@@ -430,6 +407,7 @@ components:
             - REG_BINARY
         value:
           $ref: '#/components/schemas/StringValue'
+          description: Registry values are strings. Use decimal strings for REG_DWORD, REG_DWORD_BIG_ENDIAN, and REG_QWORD; hexadecimal byte strings for REG_BINARY (e.g. 466f6f426172).
       required:
         - root
         - path
@@ -471,7 +449,7 @@ components:
       type: string
     INIFileSelector:
       title: INIFileSelector
-      description: Describes selector used to configure telemetry channel in application INI configuration file.
+      description: Dasel selector for a setting in an INI file. INI syntax can be treated as TOML with adjustments.
       type: object
       additionalProperties: false
       properties:
@@ -493,6 +471,7 @@ components:
           $ref: '#/components/schemas/StringValue'
         display_value:
           type: string
+          description: Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator.
       required:
         - display_value
         - path
@@ -546,7 +525,7 @@ components:
         - json_pointer
     RichValue:
       title: RichValue
-      description: 'Opt-in/out values for JSON and other targets that can use non-string values (e.g.: object/number/boolean/null)'
+      description: Opt-in/out scalar values for JSON and other structured configuration targets (string, number, boolean, or null).
       type: object
       additionalProperties: false
       properties:
@@ -581,6 +560,7 @@ components:
           $ref: '#/components/schemas/RichValue'
         display_value:
           type: string
+          description: Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator.
       required:
         - display_value
         - path
@@ -639,10 +619,13 @@ components:
           $ref: '#/components/schemas/Path'
         selector:
           $ref: '#/components/schemas/PlainFileSelector'
+          description: Regular expression matching the text to replace in the plaintext file.
         value:
           $ref: '#/components/schemas/StringValue'
+          description: Complete replacement text for the selected match, when a value is provided.
         display_value:
           type: string
+          description: Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator.
       required:
         - display_value
         - path
@@ -701,6 +684,7 @@ components:
           $ref: '#/components/schemas/RichValue'
         display_value:
           type: string
+          description: Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator.
       required:
         - display_value
         - path
@@ -766,6 +750,7 @@ components:
           $ref: '#/components/schemas/RichValue'
         display_value:
           type: string
+          description: Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator.
       required:
         - display_value
         - path
@@ -824,6 +809,7 @@ components:
           $ref: '#/components/schemas/RichValue'
         display_value:
           type: string
+          description: Human-readable example of the opt-out configuration (disabled telemetry), used by the README generator.
       required:
         - display_value
         - path
@@ -858,16 +844,35 @@ components:
                 - process
       required:
         - scope
+    Noop:
+      title: Noop
+      description: Manual opt-out instructions or links to external configuration tools for actions not represented by a structured target.
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          pattern: ^\S+(\s+\S+)*$
+          description: Friendly name. No leading/trailing whitespace allowed.
+        description:
+          type: string
+          pattern: ^\S+(\s+\S+)*$
+          description: Human-readable instructions; Markdown is supported. No leading/trailing whitespace allowed.
+        link:
+          type: string
+          format: uri
+          pattern: ^https?:\/\/\S+$
+          description: 'Link to website. Example: https://example.com.'
+      required:
+        - description
+        - link
+        - name
     Target:
       title: Target
       description: Describes telemetry channel configuration options. Optional, since you may wish to describe telemetry channels that don't provide a ways to control them.
       type: object
       additionalProperties: false
       properties:
-        noop:
-          type: array
-          items:
-            $ref: '#/components/schemas/Noop'
         env:
           $ref: '#/components/schemas/Env'
         exec:
@@ -886,6 +891,10 @@ components:
           $ref: '#/components/schemas/XMLFile'
         yaml_file:
           $ref: '#/components/schemas/YAMLFile'
+        noop:
+          type: array
+          items:
+            $ref: '#/components/schemas/Noop'
       anyOf:
         - required:
             - noop
@@ -921,12 +930,12 @@ components:
           type: string
           pattern: ^\S+(\s+\S+)*$
           description: 'Friendly name of the channel. No leading/trailing whitespace allowed. Example: Usage data.'
-        traits:
-          $ref: '#/components/schemas/Traits'
         description:
           type: string
           pattern: ^\S+(\s+\S+)*$
           description: 'Optional description. Example: Disable usage data reporting.'
+        traits:
+          $ref: '#/components/schemas/Traits'
         links:
           $ref: '#/components/schemas/Links'
         target:
@@ -955,10 +964,6 @@ components:
           items:
             type: string
             pattern: ^\S+(\s+\S+)*$
-        description:
-          type: string
-          pattern: ^\S+(\s+\S+)*$
-          description: Short description of the collected telemetry. Usually copied from the product's documentation. No leading/trailing whitespace allowed.
         category_id:
           type: string
           pattern: ^[a-z0-9-]+$
@@ -967,6 +972,10 @@ components:
           type: string
           pattern: ^\S+(\s+\S+)*$
           description: 'Friendly category name. The README generator uses it to group products. No leading/trailing whitespace allowed. Example: Development.'
+        description:
+          type: string
+          pattern: ^\S+(\s+\S+)*$
+          description: Short description of the collected telemetry. Usually copied from the product's documentation. No leading/trailing whitespace allowed.
         links:
           $ref: '#/components/schemas/Links'
         telemetry:
