@@ -16,7 +16,7 @@ You'll need to run [build.ps1](https://github.com/beatcracker/toptout/blob/maste
 
 Install [mise](https://mise.jdx.dev/getting-started/) and run `mise install` from the repository root.
 
-`build.ps1` requires PowerShell 7.4.6 or newer and restores pinned InvokeBuild, Pester, and PSScriptAnalyzer modules from PowerShell Gallery into a project-local `.packages` directory. It can also run without mise when PowerShell, [jsonschema](https://github.com/sourcemeta/jsonschema), and [redocly](https://github.com/redocly/redoc) (with Node.js) are available on `PATH`.
+`build.ps1` requires PowerShell 7.4.6 or newer and restores pinned InvokeBuild, Pester, and PSScriptAnalyzer modules from PowerShell Gallery into a project-local `.packages` directory. It can also run without mise when PowerShell, [uv](https://docs.astral.sh/uv/), [jsonschema](https://github.com/sourcemeta/jsonschema), and [redocly](https://github.com/redocly/redoc) (with Node.js) are available on `PATH`. The JSON property-order task uses `uv` to run a Python script with its pinned dependencies. `fmt-code` and `test-code-format` also use a pinned Ruff via `uvx` to format and lint Python helpers. No separate Python or Ruff installation is needed.
 
 ### Running tasks
 
@@ -41,7 +41,9 @@ pwsh -NoProfile -File ./build.ps1 test
 - `test`: run all subtasks below
   - `test-schema`: validate and lint JSON Schema
   - `test-code`: run code tests
+  - `test-code-format`: check PowerShell formatting and Python formatting/linting
   - `test-data`: run data files tests
+  - `test-data-order`: check JSON property order against the schema
 - `content`: run all subtasks below
   - `content-readme`: generate `README.md`
   - `content-shell`: generate example shell scripts in [/examples](https://github.com/beatcracker/toptout/blob/master/examples)
