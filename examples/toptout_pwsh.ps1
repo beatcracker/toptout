@@ -177,19 +177,10 @@ ________________________________________
 # Canvas LMS
 # https://github.com/instructure/canvas-lms
 
-# Usage data | Official
-# https://github.com/instructure/canvas-lms/blob/dc0e7b50e838fcca6f111082293b8faf415aff28/lib/tasks/db_load_data.rake#L154
+# Usage data
+# https://github.com/instructure/canvas-lms/blob/master/lib/tasks/db_load_data.rake
 if ($Env) {
     Set-EnvVar -Name 'CANVAS_LMS_STATS_COLLECTION' -Value 'opt_out' -ShowLog:$ShowLog
-}
-
-# Canvas LMS
-# https://github.com/instructure/canvas-lms
-
-# Usage data | Unofficial
-# https://github.com/instructure/canvas-lms/blob/dc0e7b50e838fcca6f111082293b8faf415aff28/lib/tasks/db_load_data.rake#L16
-if ($Env) {
-    Set-EnvVar -Name 'TELEMETRY_OPT_IN' -Value '' -ShowLog:$ShowLog
 }
 
 # Eternal Terminal
@@ -197,7 +188,7 @@ if ($Env) {
 
 # Crash data
 if ($Env) {
-    Set-EnvVar -Name 'ET_NO_TELEMETRY' -Value 'ANY_VALUE' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'ET_NO_TELEMETRY' -Value '1' -ShowLog:$ShowLog
 }
 
 # Firefox
@@ -268,11 +259,11 @@ if ($Env) {
     Set-EnvVar -Name 'LYNX_ANALYTICS' -Value '0' -ShowLog:$ShowLog
 }
 
-# Microsoft 365 | Enterprise
+# Microsoft 365 Apps for enterprise
 # https://www.microsoft.com/en-us/microsoft-365/enterprise
 
 # Diagnostic data
-# https://docs.microsoft.com/en-us/deployoffice/privacy/overview-privacy-controls#diagnostic-data-sent-from-microsoft-365-apps-for-enterprise-to-microsoftd
+# https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/manage-privacy-controls
 switch (Get-OsMoniker) {
     'macos' {
         if ($Exec) {
@@ -285,12 +276,13 @@ switch (Get-OsMoniker) {
     }
 }
 
-# Quickwit
+# Quickwit 0.6
 # https://quickwit.io/
 
 # Usage data
+# https://quickwit.io/docs/0.6.5/reference/cli#qw_disable_telemetry
 if ($Env) {
-    Set-EnvVar -Name 'DISABLE_QUICKWIT_TELEMETRY' -Value '1' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'QW_DISABLE_TELEMETRY' -Value '1' -ShowLog:$ShowLog
 }
 
 # Automagica
@@ -310,7 +302,7 @@ if ($Env) {
 }
 
 # Azure CLI
-# https://docs.microsoft.com/en-us/cli/azure
+# https://learn.microsoft.com/en-us/cli/azure/
 
 # Usage data
 if ($Env) {
@@ -325,11 +317,20 @@ if ($Env) {
     Set-EnvVar -Name 'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING' -Value 'true' -ShowLog:$ShowLog
 }
 
-# Hoockdeck CLI
+# Hookdeck CLI v2
 # https://hookdeck.com/
 
 # Usage data
-# https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go#L56-L61
+# https://github.com/hookdeck/hookdeck-cli/blob/c117a4d8e4e1694138f534b1aaca678e303d5413/pkg/hookdeck/client.go#L311-L324
+if ($Env) {
+    Set-EnvVar -Name 'HOOKDECK_CLI_TELEMETRY_DISABLED' -Value '1' -ShowLog:$ShowLog
+}
+
+# Hookdeck CLI (before v2)
+# https://hookdeck.com/
+
+# Usage data (historical)
+# https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go
 if ($Env) {
     Set-EnvVar -Name 'HOOKDECK_CLI_TELEMETRY_OPTOUT' -Value 'ANY_VALUE' -ShowLog:$ShowLog
 }
@@ -345,11 +346,9 @@ if ($Env) {
 # Netlify CLI
 # https://netlify.com
 
-# Usage data
-if ($Exec) {
-    if (Test-InPath 'netlify' -ShowLog:$ShowLog) {
-        Invoke-ShellCommand -Command 'netlify' -Arguments @('--telemetry-disable') -ShowLog:$ShowLog
-    }
+# Usage and error telemetry
+if ($Env) {
+    Set-EnvVar -Name 'NETLIFY_TELEMETRY_DISABLED' -Value '1' -ShowLog:$ShowLog
 }
 
 # Scaleway CLI (v2)
@@ -382,7 +381,7 @@ if ($Env) {
 # https://mattermost.com/
 
 # Diagnostic data
-# https://docs.mattermost.com/manage/telemetry.html#error-and-diagnostics-reporting-feature
+# https://docs.mattermost.com/administration-guide/manage/telemetry
 if ($Env) {
     Set-EnvVar -Name 'MM_LOGSETTINGS_ENABLEDIAGNOSTICS' -Value 'false' -ShowLog:$ShowLog
 }
@@ -391,7 +390,7 @@ if ($Env) {
 # https://mattermost.com/
 
 # Security Update Check
-# https://docs.mattermost.com/manage/telemetry.html#security-update-check-feature
+# https://docs.mattermost.com/administration-guide/manage/telemetry
 if ($Env) {
     Set-EnvVar -Name 'MM_SERVICESETTINGS_ENABLESECURITYFIXALERT' -Value 'false' -ShowLog:$ShowLog
 }
@@ -399,7 +398,8 @@ if ($Env) {
 # Aerospike
 # https://aerospike.com/
 
-# Usage data
+# Standalone Telemetry Agent usage data
+# https://github.com/aerospike/aerospike-telemetry-agent/blob/master/doc/README.md
 if ($Exec) {
     if (Test-InPath '/opt/aerospike/telemetry/telemetry.py' -ShowLog:$ShowLog) {
         Invoke-ShellCommand -Command '/opt/aerospike/telemetry/telemetry.py' -Arguments @('/etc/aerospike/telemetry.conf', '--disable') -ShowLog:$ShowLog
@@ -409,18 +409,34 @@ if ($Exec) {
 # Feast
 # https://feast.dev/
 
-# Usage data
+# Usage and error reports
+if ($Env) {
+    Set-EnvVar -Name 'FEAST_USAGE' -Value 'False' -ShowLog:$ShowLog
+}
+
+# Feast 0.10
+# https://feast.dev/
+
+# Usage and error reports
 if ($Env) {
     Set-EnvVar -Name 'FEAST_TELEMETRY' -Value 'False' -ShowLog:$ShowLog
 }
 
-# InfluxDB
+# InfluxDB 2
+# https://www.influxdata.com/
+
+# Usage data (InfluxDB 2)
+# https://docs.influxdata.com/influxdb/v2/reference/config-options/
+if ($Env) {
+    Set-EnvVar -Name 'INFLUXD_REPORTING_DISABLED' -Value 'true' -ShowLog:$ShowLog
+}
+
+# InfluxDB 3 Core and Enterprise
 # https://www.influxdata.com/
 
 # Usage data
-# https://docs.influxdata.com/influxdb/v2.0/reference/config-options/
 if ($Env) {
-    Set-EnvVar -Name 'INFLUXD_REPORTING_DISABLED' -Value 'true' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'INFLUXDB3_DISABLE_TELEMETRY_UPLOAD' -Value 'true' -ShowLog:$ShowLog
 }
 
 # Meltano
@@ -428,7 +444,16 @@ if ($Env) {
 
 # Usage data
 if ($Env) {
-    Set-EnvVar -Name 'MELTANO_DISABLE_TRACKING' -Value 'True' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'MELTANO_SEND_ANONYMOUS_USAGE_STATS' -Value 'false' -ShowLog:$ShowLog
+}
+
+# Meltano
+# https://www.meltano.com/
+
+# Usage data (alternative environment variable)
+# https://docs.meltano.com/reference/settings#disable_tracking
+if ($Env) {
+    Set-EnvVar -Name 'MELTANO_DISABLE_TRACKING' -Value 'true' -ShowLog:$ShowLog
 }
 
 # Quilt
@@ -442,7 +467,7 @@ if ($Env) {
 # TimescaleDB
 # https://www.timescale.com/
 
-# Usage data
+# Usage data and automatic version checks
 if ($Exec) {
     if (Test-InPath 'psql' -ShowLog:$ShowLog) {
         Invoke-ShellCommand -Command 'psql' -Arguments @('-c', 'ALTER SYSTEM SET timescaledb.telemetry_level=off') -ShowLog:$ShowLog
@@ -458,19 +483,30 @@ if ($Env) {
 }
 
 # Angular
-# https://angular.io
+# https://angular.dev/
 
 # Usage data
-# https://angular.io/analytics
+# https://angular.dev/cli/analytics/disable
 if ($Env) {
     Set-EnvVar -Name 'NG_CLI_ANALYTICS' -Value 'false' -ShowLog:$ShowLog
 }
 
 # Angular
-# https://angular.io
+# https://angular.dev/
 
-# Usage data (custom)
-# https://angular.io/cli/usage-analytics-gathering
+# Workspace analytics
+# https://angular.dev/cli/analytics/disable
+if ($Exec) {
+    if (Test-InPath 'ng' -ShowLog:$ShowLog) {
+        Invoke-ShellCommand -Command 'ng' -Arguments @('analytics', 'off') -ShowLog:$ShowLog
+    }
+}
+
+# Angular
+# https://angular.dev/
+
+# Custom analytics (before Angular CLI v15)
+# https://github.com/angular/angular-cli/blob/14.2.x/docs/design/analytics.md
 if ($Env) {
     Set-EnvVar -Name 'NG_CLI_ANALYTICS_SHARE' -Value 'false' -ShowLog:$ShowLog
 }
@@ -503,14 +539,15 @@ if ($Env) {
 }
 
 # Arduino CLI
-# https://arduino.github.io/arduino-cli/latest/
+# https://docs.arduino.cc/arduino-cli/
 
-# Internal metrics
+# Update check
+# https://docs.arduino.cc/arduino-cli/installation
 if ($Env) {
-    Set-EnvVar -Name 'ARDUINO_METRICS_ENABLED' -Value 'false' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'ARDUINO_UPDATER_ENABLE_NOTIFICATION' -Value 'false' -ShowLog:$ShowLog
 }
 
-# AWS Amplify CLI
+# AWS Amplify CLI (Gen 1)
 # https://aws.amazon.com/amplify/
 
 # Usage data
@@ -535,8 +572,8 @@ if ($Env) {
 # Usage data
 if ($Exec) {
     if (Test-InPath 'cap' -ShowLog:$ShowLog) {
-        if (Test-InPath 'nx' -ShowLog:$ShowLog) {
-            Invoke-ShellCommand -Command 'nx' -Arguments @('cap', 'telemetry', 'off') -ShowLog:$ShowLog
+        if (Test-InPath 'npx' -ShowLog:$ShowLog) {
+            Invoke-ShellCommand -Command 'npx' -Arguments @('cap', 'telemetry', 'off') -ShowLog:$ShowLog
         }
     }
 }
@@ -569,8 +606,11 @@ if ($Env) {
 # https://cordova.apache.org
 
 # Usage data
-if ($Env) {
-    Set-EnvVar -Name 'CI' -Value 'ANY_VALUE' -ShowLog:$ShowLog
+# https://cordova.apache.org/archive/docs/en/12.x-2025.01/reference/cordova-cli/#cordova-telemetry-command
+if ($Exec) {
+    if (Test-InPath 'cordova' -ShowLog:$ShowLog) {
+        Invoke-ShellCommand -Command 'cordova' -Arguments @('telemetry', 'off') -ShowLog:$ShowLog
+    }
 }
 
 # Cube.js
@@ -623,18 +663,29 @@ if ($Env) {
     Set-EnvVar -Name 'FASTLANE_OPT_OUT_USAGE' -Value 'YES' -ShowLog:$ShowLog
 }
 
-# Flagsmith API
+# Flagsmith API (historical self-hosted)
 # https://flagsmith.com/
 
 # Usage data
 if ($Env) {
-    Set-EnvVar -Name 'TELEMETRY_DISABLED' -Value 'ANY_VALUE' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'ENABLE_TELEMETRY' -Value 'False' -ShowLog:$ShowLog
 }
 
 # Flutter
 # https://flutter.dev/
 
-# Crash reporting
+# Analytics and crash reporting
+if ($Exec) {
+    if (Test-InPath 'flutter' -ShowLog:$ShowLog) {
+        Invoke-ShellCommand -Command 'flutter' -Arguments @('--disable-analytics') -ShowLog:$ShowLog
+    }
+}
+
+# Flutter
+# https://flutter.dev/
+
+# Analytics and crash reporting (historical CLI config)
+# https://flutter.googlesource.com/mirrors/flutter/+/refs/tags/3.22.0-27.0.pre/packages/flutter_tools/lib/runner.dart
 if ($Exec) {
     if (Test-InPath 'flutter' -ShowLog:$ShowLog) {
         Invoke-ShellCommand -Command 'flutter' -Arguments @('config', '--no-analytics') -ShowLog:$ShowLog
@@ -642,26 +693,29 @@ if ($Exec) {
 }
 
 # Gatsby
-# https://www.gatsbyjs.org
+# https://www.gatsbyjs.com/
 
 # Usage data
 if ($Env) {
     Set-EnvVar -Name 'GATSBY_TELEMETRY_DISABLED' -Value '1' -ShowLog:$ShowLog
 }
 
-# Golang
+# Go
 # https://go.dev/
 
 # Usage data
-# https://github.com/golang/go/discussions/58409
-if ($Env) {
-    Set-EnvVar -Name 'GOTELEMETRY' -Value 'off' -ShowLog:$ShowLog
+# https://go.dev/doc/telemetry
+if ($Exec) {
+    if (Test-InPath 'go' -ShowLog:$ShowLog) {
+        Invoke-ShellCommand -Command 'go' -Arguments @('telemetry', 'off') -ShowLog:$ShowLog
+    }
 }
 
 # Hasura GraphQL engine
 # https://hasura.io
 
-# Usage data (CLI and Console)
+# GraphQL Engine server usage data
+# https://hasura.io/docs/2.0/deployment/graphql-engine-flags/reference/
 if ($Env) {
     Set-EnvVar -Name 'HASURA_GRAPHQL_ENABLE_TELEMETRY' -Value 'false' -ShowLog:$ShowLog
 }
@@ -701,7 +755,7 @@ if ($Exec) {
 # MeiliSearch
 # https://github.com/meilisearch/MeiliSearch
 
-# Usage data and crash reports
+# Usage data
 if ($Env) {
     Set-EnvVar -Name 'MEILI_NO_ANALYTICS' -Value 'true' -ShowLog:$ShowLog
 }
@@ -746,18 +800,39 @@ if ($Env) {
     Set-EnvVar -Name 'NC_DISABLE_TELE' -Value '1' -ShowLog:$ShowLog
 }
 
-# Nuxt.js
-# https://nuxtjs.org/
+# NocoDB
+# https://www.nocodb.com/
+
+# Sentry error reports
+if ($Env) {
+    Set-EnvVar -Name 'NC_DISABLE_ERR_REPORTS' -Value 'true' -ShowLog:$ShowLog
+}
+
+# Nuxt
+# https://nuxt.com/
 
 # Usage data
 if ($Env) {
     Set-EnvVar -Name 'NUXT_TELEMETRY_DISABLED' -Value '1' -ShowLog:$ShowLog
 }
 
+# Nuxt
+# https://nuxt.com/
+
+# Usage data (Nuxt 2 CLI)
+# https://nuxt.com/docs/2.x/api/configuration/configuration-telemetry
+if ($Exec) {
+    if (Test-InPath 'nuxt' 'nuxi' -ShowLog:$ShowLog) {
+        if (Test-InPath 'npx' -ShowLog:$ShowLog) {
+            Invoke-ShellCommand -Command 'npx' -Arguments @('nuxt', 'telemetry', 'disable', '--global') -ShowLog:$ShowLog
+        }
+    }
+}
+
 # One Codex API - Python Client Library and CLI
 # https://www.onecodex.com/
 
-# Usage data
+# Error reports
 if ($Env) {
     Set-EnvVar -Name 'ONE_CODEX_NO_TELEMETRY' -Value 'True' -ShowLog:$ShowLog
 }
@@ -765,7 +840,7 @@ if ($Env) {
 # Ory
 # https://www.ory.sh/
 
-# Usage data
+# Usage data (startup identification remains)
 if ($Env) {
     Set-EnvVar -Name 'SQA_OPT_OUT' -Value 'true' -ShowLog:$ShowLog
 }
@@ -778,10 +853,11 @@ if ($Env) {
     Set-EnvVar -Name 'ORYX_DISABLE_TELEMETRY' -Value 'true' -ShowLog:$ShowLog
 }
 
-# otel-launcher-node
+# Lightstep OpenTelemetry Node Launcher (deprecated)
 # https://github.com/lightstep/otel-launcher-node/
 
-# Usage data
+# Host metrics export
+# https://github.com/lightstep/otel-launcher-node/blob/main/README.md
 if ($Env) {
     Set-EnvVar -Name 'LS_METRICS_HOST_ENABLED' -Value '0' -ShowLog:$ShowLog
 }
@@ -790,26 +866,32 @@ if ($Env) {
 # https://www.pantsbuild.org/
 
 # Usage data
-# https://www.pantsbuild.org/docs/reference-anonymous-telemetry
+# https://www.pantsbuild.org/2.32/reference/subsystems/anonymous-telemetry
 if ($Env) {
     Set-EnvVar -Name 'PANTS_ANONYMOUS_TELEMETRY_ENABLED' -Value 'false' -ShowLog:$ShowLog
 }
 
 # Microsoft Power Platform CLI
-# https://docs.microsoft.com/en-us/powerapps/developer/data-platform/powerapps-cli
+# https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction
 
 # Usage data
-if ($Exec) {
-    if (Test-InPath 'pac' -ShowLog:$ShowLog) {
-        Invoke-ShellCommand -Command 'pac' -Arguments @('telemetry', 'disable') -ShowLog:$ShowLog
-    }
+if ($Env) {
+    Set-EnvVar -Name 'PP_TOOLS_TELEMETRY_OPTOUT' -Value '1' -ShowLog:$ShowLog
 }
 
-# Prisma
+# Prisma 8
 # https://www.prisma.io/
 
 # Usage data
-# https://www.prisma.io/docs/concepts/more/telemetry#usage-data
+if ($Env) {
+    Set-EnvVar -Name 'PRISMA_DISABLE_TELEMETRY' -Value '1' -ShowLog:$ShowLog
+}
+
+# Prisma 6–7
+# https://www.prisma.io/
+
+# Usage data (Prisma 6)
+# https://www.prisma.io/docs/orm/v6/tools/prisma-cli
 if ($Env) {
     Set-EnvVar -Name 'CHECKPOINT_DISABLE' -Value '1' -ShowLog:$ShowLog
 }
@@ -817,7 +899,7 @@ if ($Env) {
 # projector-cli
 # https://github.com/projector-cli/projector-cli
 
-# Usage data
+# CLI error reports
 if ($Env) {
     Set-EnvVar -Name 'TELEMETRY_ENABLED' -Value '0' -ShowLog:$ShowLog
 }
@@ -830,10 +912,20 @@ if ($Env) {
     Set-EnvVar -Name 'PROSE_TELEMETRY_OPTOUT' -Value 'ANY_VALUE' -ShowLog:$ShowLog
 }
 
-# Rasa
+# Rasa Open Source 3.x
 # https://rasa.com/
 
 # Usage data
+# https://legacy-docs-oss.rasa.com/docs/rasa/telemetry/telemetry/
+if ($Env) {
+    Set-EnvVar -Name 'RASA_TELEMETRY_ENABLED' -Value 'false' -ShowLog:$ShowLog
+}
+
+# Rasa Pro
+# https://rasa.com/
+
+# Usage data
+# https://rasa.com/docs/reference/telemetry
 if ($Env) {
     Set-EnvVar -Name 'RASA_TELEMETRY_ENABLED' -Value 'false' -ShowLog:$ShowLog
 }
@@ -846,10 +938,11 @@ if ($Env) {
     Set-EnvVar -Name 'REPORTPORTAL_CLIENT_JS_NO_ANALYTICS' -Value 'true' -ShowLog:$ShowLog
 }
 
-# ReportPortal (Pytest plugin)
+# ReportPortal Pytest plugin
 # https://github.com/reportportal/agent-python-pytest
 
-# Usage data
+# Google Analytics launch metadata
+# https://github.com/reportportal/client-Python/blob/master/reportportal_client/client.py#L745-L746
 if ($Env) {
     Set-EnvVar -Name 'AGENT_NO_ANALYTICS' -Value '1' -ShowLog:$ShowLog
 }
@@ -895,7 +988,7 @@ if ($Env) {
     Set-EnvVar -Name 'SALTO_TELEMETRY_DISABLE' -Value '1' -ShowLog:$ShowLog
 }
 
-# Serverless Framework
+# Serverless Framework 3 and earlier
 # https://www.serverless.com/
 
 # Usage data
@@ -903,7 +996,7 @@ if ($Env) {
     Set-EnvVar -Name 'SLS_TELEMETRY_DISABLED' -Value '1' -ShowLog:$ShowLog
 }
 
-# Serverless Framework
+# Serverless Framework 3 and earlier
 # https://www.serverless.com/
 
 # Usage data (alternate environment variable)
@@ -912,21 +1005,20 @@ if ($Env) {
     Set-EnvVar -Name 'SLS_TRACKING_DISABLED' -Value '1' -ShowLog:$ShowLog
 }
 
-# Salesforce CLI
-# https://developer.salesforce.com/tools/sfdxcli
+# Salesforce CLI (sf)
+# https://github.com/forcedotcom/cli
 
-# Usage data
-if ($Env) {
-    Set-EnvVar -Name 'SFDX_DISABLE_TELEMETRY' -Value 'true' -ShowLog:$ShowLog
-}
-
-# Salesforce CLI
-# https://developer.salesforce.com/tools/sfdxcli
-
-# Usage data (alternate environment variable)
-# https://github.com/forcedotcom/sfdx-core/blob/31fc950dd3fea9696d15e28ad944f07a08349e60/src/config/envVars.ts#L176-L179
+# Usage and error telemetry
 if ($Env) {
     Set-EnvVar -Name 'SF_DISABLE_TELEMETRY' -Value 'true' -ShowLog:$ShowLog
+}
+
+# Salesforce DX CLI (legacy sfdx)
+# https://github.com/forcedotcom/cli
+
+# Usage data (legacy sfdx CLI)
+if ($Env) {
+    Set-EnvVar -Name 'SFDX_DISABLE_TELEMETRY' -Value 'true' -ShowLog:$ShowLog
 }
 
 # SKU
@@ -941,7 +1033,7 @@ if ($Env) {
 # https://strapi.io/
 
 # Usage data
-# https://strapi.io/documentation/developer-docs/latest/setup-deployment-guides/configurations.html#environment
+# https://docs.strapi.io/cms/usage-information
 if ($Env) {
     Set-EnvVar -Name 'STRAPI_TELEMETRY_DISABLED' -Value 'true' -ShowLog:$ShowLog
 }
@@ -949,8 +1041,8 @@ if ($Env) {
 # Strapi
 # https://strapi.io/
 
-# Update check
-# https://strapi.io/documentation/developer-docs/latest/setup-deployment-guides/configurations.html#environment
+# Update notifications (Strapi v4 and earlier)
+# https://docs-v5.strapi.io/cms/migration/v4-to-v5/breaking-changes/removed-support-for-some-env-options
 if ($Env) {
     Set-EnvVar -Name 'STRAPI_DISABLE_UPDATE_NOTIFICATION' -Value 'true' -ShowLog:$ShowLog
 }
@@ -964,18 +1056,18 @@ if ($Env) {
 }
 
 # TYPO3
-# https://github.com/instructure/canvas-lms
+# https://typo3.org/
 
-# Update check
-# https://docs.typo3.org/m/typo3/guide-installation/master/en-us/Legacy/Index.html#disabling-the-core-updater
+# Core updater (classic installations)
+# https://docs.typo3.org/m/typo3/reference-coreapi/13.4/en-us/Administration/Upgrade/Legacy/Index.html
 if ($Env) {
     Set-EnvVar -Name 'TYPO3_DISABLE_CORE_UPDATER' -Value '1' -ShowLog:$ShowLog
 }
 
 # TYPO3
-# https://github.com/instructure/canvas-lms
+# https://typo3.org/
 
-# Update check (Apache compatibility)
+# Core updater (Apache compatibility)
 # https://forge.typo3.org/issues/53188
 if ($Env) {
     Set-EnvVar -Name 'REDIRECT_TYPO3_DISABLE_CORE_UPDATER' -Value '1' -ShowLog:$ShowLog
@@ -985,7 +1077,7 @@ if ($Env) {
 # https://github.com/microsoft/vstest/
 
 # Usage data
-# https://github.com/microsoft/vstest/blob/main/src/vstest.console/TestPlatformHelpers/TestRequestManager.cs#L1047
+# https://github.com/microsoft/vstest/blob/main/src/vstest.console/TestPlatformHelpers/TestRequestManager.cs
 if ($Env) {
     Set-EnvVar -Name 'VSTEST_TELEMETRY_OPTEDIN' -Value '0' -ShowLog:$ShowLog
 }
@@ -998,10 +1090,11 @@ if ($Env) {
     Set-EnvVar -Name 'VUEDX_TELEMETRY' -Value 'off' -ShowLog:$ShowLog
 }
 
-# WAPM CLI
+# WAPM CLI (historical alpha)
 # https://wasmer.io/
 
-# Usage data
+# Sentry error logging
+# https://github.com/wasmerio/old-docs.wasmer.io/blob/master/ecosystem/wapm/cli.md
 if ($Exec) {
     if (Test-InPath 'wapm' -ShowLog:$ShowLog) {
         Invoke-ShellCommand -Command 'wapm' -Arguments @('config', 'set', 'telemetry.enabled', 'false') -ShowLog:$ShowLog
@@ -1016,20 +1109,32 @@ if ($Env) {
     Set-EnvVar -Name 'HINT_TELEMETRY' -Value 'off' -ShowLog:$ShowLog
 }
 
-# Webiny
+# Webiny 5
 # https://www.webiny.com/
 
-# Usage data (env. var)
-# https://github.com/webiny/webiny-js/blob/0240c2000d1743160c601ae4ce40dd2f949d4d07/packages/telemetry/react.js#L9
+# Usage data
+if ($Exec) {
+    if (Test-InPath 'webiny' -ShowLog:$ShowLog) {
+        if (Test-InPath 'yarn' -ShowLog:$ShowLog) {
+            Invoke-ShellCommand -Command 'yarn' -Arguments @('webiny', 'disable-telemetry') -ShowLog:$ShowLog
+        }
+    }
+}
+
+# Webiny (before v5)
+# https://www.webiny.com/
+
+# Usage data (legacy frontend)
+# https://raw.githubusercontent.com/webiny/webiny-js/0240c2000d1743160c601ae4ce40dd2f949d4d07/packages/telemetry/react.js
 if ($Env) {
     Set-EnvVar -Name 'REACT_APP_WEBINY_TELEMETRY' -Value 'false' -ShowLog:$ShowLog
 }
 
-# Webiny
+# Webiny (before v5)
 # https://www.webiny.com/
 
-# Usage data (command)
-# https://www.webiny.com/docs/key-topics/webiny-cli/#yarn-webiny-disable-tracking
+# Usage data (legacy CLI)
+# https://unpkg.com/@webiny/cli@3.2.0/cli.js
 if ($Exec) {
     if (Test-InPath 'webiny' -ShowLog:$ShowLog) {
         if (Test-InPath 'yarn' -ShowLog:$ShowLog) {
@@ -1055,10 +1160,10 @@ if ($Env) {
     Set-EnvVar -Name 'AUTOMATEDLAB_TELEMETRY_OPTIN' -Value '0' -ShowLog:$ShowLog
 }
 
-# AutomatedLab
+# AutomatedLab (legacy)
 # https://github.com/AutomatedLab/AutomatedLab
 
-# Usage data (legacy env. var.)
+# Usage data
 if ($Env) {
     Set-EnvVar -Name 'AUTOMATEDLAB_TELEMETRY_OPTOUT' -Value '1' -ShowLog:$ShowLog
 }
@@ -1072,10 +1177,10 @@ if ($Env) {
     Set-EnvVar -Name 'DisableTelemetry' -Value 'True' -ShowLog:$ShowLog
 }
 
-# Batect
-# https://batect.dev/
+# Batect (before 0.85.0)
+# https://www.batect.dev/
 
-# Usage data
+# Usage data (before v0.85.0)
 if ($Env) {
     Set-EnvVar -Name 'BATECT_ENABLE_TELEMETRY' -Value 'false' -ShowLog:$ShowLog
 }
@@ -1084,7 +1189,7 @@ if ($Env) {
 # https://docs.chef.io/workstation/
 
 # Usage data
-# https://docs.chef.io/workstation/privacy/#opting-out
+# https://docs.chef.io/workstation/25/privacy/#opting-out
 if ($Env) {
     Set-EnvVar -Name 'CHEF_TELEMETRY_OPT_OUT' -Value '1' -ShowLog:$ShowLog
 }
@@ -1093,7 +1198,7 @@ if ($Env) {
 # https://www.consul.io/
 
 # Update check
-# https://www.consul.io/docs/agent/options#disable_update_check
+# https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_update_check
 if ($Env) {
     Set-EnvVar -Name 'CHECKPOINT_DISABLE' -Value 'ANY_VALUE' -ShowLog:$ShowLog
 }
@@ -1157,19 +1262,19 @@ if ($Env) {
     Set-EnvVar -Name 'INFRACOST_SKIP_UPDATE_CHECK' -Value 'true' -ShowLog:$ShowLog
 }
 
-# Kics
+# KICS
 # https://kics.io/
 
-# Usage data (current)
+# Crash reporting
 # https://github.com/Checkmarx/kics/issues/3876
 if ($Env) {
-    Set-EnvVar -Name 'DISABLE_CRASH_REPORT' -Value '1' -ShowLog:$ShowLog
+    Set-EnvVar -Name 'DISABLE_CRASH_REPORT' -Value '0' -ShowLog:$ShowLog
 }
 
-# Kics
+# KICS
 # https://kics.io/
 
-# Usage data (legacy)
+# Usage data (legacy versions)
 # https://github.com/Checkmarx/kics/issues/3876
 if ($Env) {
     Set-EnvVar -Name 'KICS_COLLECT_TELEMETRY' -Value '0' -ShowLog:$ShowLog
@@ -1179,7 +1284,7 @@ if ($Env) {
 # https://kpow.io/
 
 # Usage data
-# https://docs.kpow.io/about/data-collection#how-do-i-opt-out
+# https://docs.factorhouse.io/reference/data-collection
 if ($Env) {
     Set-EnvVar -Name 'ALLOW_UI_ANALYTICS' -Value 'false' -ShowLog:$ShowLog
 }
@@ -1219,19 +1324,19 @@ if ($Env) {
 # PnP PowerShell
 # https://pnp.github.io/powershell/
 
-# Usage data (env. var)
-# https://pnp.github.io/powershell/articles/configuration.html#disable-or-enable-telemetry
-if ($Env) {
-    Set-EnvVar -Name 'PNPPOWERSHELL_DISABLETELEMETRY' -Value 'true' -ShowLog:$ShowLog
-}
-
-# PnP PowerShell
-# https://pnp.github.io/powershell/
-
 # Update check
 # https://pnp.github.io/powershell/articles/updatenotifications.html
 if ($Env) {
     Set-EnvVar -Name 'PNPPOWERSHELL_UPDATECHECK' -Value 'false' -ShowLog:$ShowLog
+}
+
+# PnP PowerShell (before v3.4.2)
+# https://pnp.github.io/powershell/
+
+# Usage data
+# https://pnp.github.io/powershell/articles/telemetry.html
+if ($Env) {
+    Set-EnvVar -Name 'PNPPOWERSHELL_DISABLETELEMETRY' -Value 'true' -ShowLog:$ShowLog
 }
 
 # Pulumi
@@ -1288,10 +1393,11 @@ if ($Env) {
     Set-EnvVar -Name 'ARM_DISABLE_TERRAFORM_PARTNER_ID' -Value 'true' -ShowLog:$ShowLog
 }
 
-# Cloud Development Kit for Terraform
+# CDK for Terraform (archived)
 # https://github.com/hashicorp/terraform-cdk
 
 # Usage data
+# https://docs.hashicorp.com/terraform/cdktf/telemetry
 if ($Env) {
     Set-EnvVar -Name 'CHECKPOINT_DISABLE' -Value 'ANY_VALUE' -ShowLog:$ShowLog
 }
@@ -1315,9 +1421,10 @@ if ($Env) {
 }
 
 # Weave Net
-# https://www.weave.works/
+# https://github.com/weaveworks/weave
 
-# Update check
+# Update check (before v2.8.2)
+# https://aventer-ug.github.io/weave/install/installing-weave
 if ($Env) {
     Set-EnvVar -Name 'CHECKPOINT_DISABLE' -Value '1' -ShowLog:$ShowLog
 }
@@ -1331,7 +1438,7 @@ if ($Env) {
 }
 
 # WKSctl
-# https://www.weave.works/oss/wksctl/
+# https://github.com/weaveworks/wksctl
 
 # Update check
 if ($Env) {
@@ -1349,7 +1456,7 @@ if ($Env) {
 # Oh My Zsh
 # https://ohmyz.sh/
 
-# Update check
+# Update checks (legacy environment override)
 if ($Env) {
     Set-EnvVar -Name 'DISABLE_AUTO_UPDATE' -Value 'true' -ShowLog:$ShowLog
 }
@@ -1358,7 +1465,7 @@ if ($Env) {
 # https://github.com/powershell/powershell
 
 # Usage data
-# https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry
+# https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry?view=powershell-7.6
 if ($Env) {
     Set-EnvVar -Name 'POWERSHELL_TELEMETRY_OPTOUT' -Value '1' -ShowLog:$ShowLog
 }
@@ -1367,7 +1474,7 @@ if ($Env) {
 # https://github.com/powershell/powershell
 
 # Update check
-# https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_update_notification
+# https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_update_notifications?view=powershell-7.6
 if ($Env) {
     Set-EnvVar -Name 'POWERSHELL_UPDATECHECK' -Value 'Off' -ShowLog:$ShowLog
 }
@@ -1378,13 +1485,4 @@ if ($Env) {
 # Usage data
 if ($Env) {
     Set-EnvVar -Name 'AITOOLSVSCODE_DISABLETELEMETRY' -Value 'ANY_VALUE' -ShowLog:$ShowLog
-}
-
-# JavaScript debugger (VSCode)
-# https://marketplace.visualstudio.com/items?itemName=ms-vscode.js-debug
-
-# Usage data
-# https://github.com/microsoft/vscode-js-debug/blob/12ec6df97f45b25b168e1eac8a17b802af73806f/src/ioc.ts#L168
-if ($Env) {
-    Set-EnvVar -Name 'DA_TEST_DISABLE_TELEMETRY' -Value '1' -ShowLog:$ShowLog
 }

@@ -135,22 +135,15 @@ ________________________________________
 # Canvas LMS
 # https://github.com/instructure/canvas-lms
 
-# Usage data | Official
-# https://github.com/instructure/canvas-lms/blob/dc0e7b50e838fcca6f111082293b8faf415aff28/lib/tasks/db_load_data.rake#L154
+# Usage data
+# https://github.com/instructure/canvas-lms/blob/master/lib/tasks/db_load_data.rake
 [[ "${toptout_env}" == 'True' ]] && set_env 'CANVAS_LMS_STATS_COLLECTION' 'opt_out'
-
-# Canvas LMS
-# https://github.com/instructure/canvas-lms
-
-# Usage data | Unofficial
-# https://github.com/instructure/canvas-lms/blob/dc0e7b50e838fcca6f111082293b8faf415aff28/lib/tasks/db_load_data.rake#L16
-[[ "${toptout_env}" == 'True' ]] && set_env 'TELEMETRY_OPT_IN' ''
 
 # Eternal Terminal
 # https://github.com/MisterTea/EternalTerminal
 
 # Crash data
-[[ "${toptout_env}" == 'True' ]] && set_env 'ET_NO_TELEMETRY' 'ANY_VALUE'
+[[ "${toptout_env}" == 'True' ]] && set_env 'ET_NO_TELEMETRY' '1'
 
 # Firefox
 # https://www.mozilla.org/firefox/
@@ -218,11 +211,11 @@ esac
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'LYNX_ANALYTICS' '0'
 
-# Microsoft 365 | Enterprise
+# Microsoft 365 Apps for enterprise
 # https://www.microsoft.com/en-us/microsoft-365/enterprise
 
 # Diagnostic data
-# https://docs.microsoft.com/en-us/deployoffice/privacy/overview-privacy-controls#diagnostic-data-sent-from-microsoft-365-apps-for-enterprise-to-microsoftd
+# https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/manage-privacy-controls
 case "$OSTYPE" in
   darwin*)
     if [[ "${toptout_exec}" == 'True' ]]
@@ -238,11 +231,12 @@ case "$OSTYPE" in
   ;;
 esac
 
-# Quickwit
+# Quickwit 0.6
 # https://quickwit.io/
 
 # Usage data
-[[ "${toptout_env}" == 'True' ]] && set_env 'DISABLE_QUICKWIT_TELEMETRY' '1'
+# https://quickwit.io/docs/0.6.5/reference/cli#qw_disable_telemetry
+[[ "${toptout_env}" == 'True' ]] && set_env 'QW_DISABLE_TELEMETRY' '1'
 
 # Automagica
 # https://automagica.com/
@@ -257,7 +251,7 @@ esac
 [[ "${toptout_env}" == 'True' ]] && set_env 'SAM_CLI_TELEMETRY' '0'
 
 # Azure CLI
-# https://docs.microsoft.com/en-us/cli/azure
+# https://learn.microsoft.com/en-us/cli/azure/
 
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'AZURE_CORE_COLLECT_TELEMETRY' '0'
@@ -268,11 +262,18 @@ esac
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'CLOUDSDK_CORE_DISABLE_USAGE_REPORTING' 'true'
 
-# Hoockdeck CLI
+# Hookdeck CLI v2
 # https://hookdeck.com/
 
 # Usage data
-# https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go#L56-L61
+# https://github.com/hookdeck/hookdeck-cli/blob/c117a4d8e4e1694138f534b1aaca678e303d5413/pkg/hookdeck/client.go#L311-L324
+[[ "${toptout_env}" == 'True' ]] && set_env 'HOOKDECK_CLI_TELEMETRY_DISABLED' '1'
+
+# Hookdeck CLI (before v2)
+# https://hookdeck.com/
+
+# Usage data (historical)
+# https://github.com/hookdeck/hookdeck-cli/blob/8c2e18bfd5d413e1d2418c5a73d56791b3bfb513/pkg/hookdeck/client.go
 [[ "${toptout_env}" == 'True' ]] && set_env 'HOOKDECK_CLI_TELEMETRY_OPTOUT' 'ANY_VALUE'
 
 # Netdata
@@ -284,14 +285,8 @@ esac
 # Netlify CLI
 # https://netlify.com
 
-# Usage data
-if [[ "${toptout_exec}" == 'True' ]]
-then
-  if in_path 'netlify'
-  then
-    run_cmd 'netlify' '--telemetry-disable'
-  fi
-fi
+# Usage and error telemetry
+[[ "${toptout_env}" == 'True' ]] && set_env 'NETLIFY_TELEMETRY_DISABLED' '1'
 
 # Scaleway CLI (v2)
 # https://www.scaleway.com/en/cli/
@@ -321,20 +316,21 @@ fi
 # https://mattermost.com/
 
 # Diagnostic data
-# https://docs.mattermost.com/manage/telemetry.html#error-and-diagnostics-reporting-feature
+# https://docs.mattermost.com/administration-guide/manage/telemetry
 [[ "${toptout_env}" == 'True' ]] && set_env 'MM_LOGSETTINGS_ENABLEDIAGNOSTICS' 'false'
 
 # Mattermost Server
 # https://mattermost.com/
 
 # Security Update Check
-# https://docs.mattermost.com/manage/telemetry.html#security-update-check-feature
+# https://docs.mattermost.com/administration-guide/manage/telemetry
 [[ "${toptout_env}" == 'True' ]] && set_env 'MM_SERVICESETTINGS_ENABLESECURITYFIXALERT' 'false'
 
 # Aerospike
 # https://aerospike.com/
 
-# Usage data
+# Standalone Telemetry Agent usage data
+# https://github.com/aerospike/aerospike-telemetry-agent/blob/master/doc/README.md
 if [[ "${toptout_exec}" == 'True' ]]
 then
   if in_path '/opt/aerospike/telemetry/telemetry.py'
@@ -346,21 +342,40 @@ fi
 # Feast
 # https://feast.dev/
 
-# Usage data
+# Usage and error reports
+[[ "${toptout_env}" == 'True' ]] && set_env 'FEAST_USAGE' 'False'
+
+# Feast 0.10
+# https://feast.dev/
+
+# Usage and error reports
 [[ "${toptout_env}" == 'True' ]] && set_env 'FEAST_TELEMETRY' 'False'
 
-# InfluxDB
+# InfluxDB 2
+# https://www.influxdata.com/
+
+# Usage data (InfluxDB 2)
+# https://docs.influxdata.com/influxdb/v2/reference/config-options/
+[[ "${toptout_env}" == 'True' ]] && set_env 'INFLUXD_REPORTING_DISABLED' 'true'
+
+# InfluxDB 3 Core and Enterprise
 # https://www.influxdata.com/
 
 # Usage data
-# https://docs.influxdata.com/influxdb/v2.0/reference/config-options/
-[[ "${toptout_env}" == 'True' ]] && set_env 'INFLUXD_REPORTING_DISABLED' 'true'
+[[ "${toptout_env}" == 'True' ]] && set_env 'INFLUXDB3_DISABLE_TELEMETRY_UPLOAD' 'true'
 
 # Meltano
 # https://www.meltano.com/
 
 # Usage data
-[[ "${toptout_env}" == 'True' ]] && set_env 'MELTANO_DISABLE_TRACKING' 'True'
+[[ "${toptout_env}" == 'True' ]] && set_env 'MELTANO_SEND_ANONYMOUS_USAGE_STATS' 'false'
+
+# Meltano
+# https://www.meltano.com/
+
+# Usage data (alternative environment variable)
+# https://docs.meltano.com/reference/settings#disable_tracking
+[[ "${toptout_env}" == 'True' ]] && set_env 'MELTANO_DISABLE_TRACKING' 'true'
 
 # Quilt
 # https://quiltdata.com/
@@ -371,7 +386,7 @@ fi
 # TimescaleDB
 # https://www.timescale.com/
 
-# Usage data
+# Usage data and automatic version checks
 if [[ "${toptout_exec}" == 'True' ]]
 then
   if in_path 'psql'
@@ -387,17 +402,30 @@ fi
 [[ "${toptout_env}" == 'True' ]] && set_env 'ALIBUILD_NO_ANALYTICS' '1'
 
 # Angular
-# https://angular.io
+# https://angular.dev/
 
 # Usage data
-# https://angular.io/analytics
+# https://angular.dev/cli/analytics/disable
 [[ "${toptout_env}" == 'True' ]] && set_env 'NG_CLI_ANALYTICS' 'false'
 
 # Angular
-# https://angular.io
+# https://angular.dev/
 
-# Usage data (custom)
-# https://angular.io/cli/usage-analytics-gathering
+# Workspace analytics
+# https://angular.dev/cli/analytics/disable
+if [[ "${toptout_exec}" == 'True' ]]
+then
+  if in_path 'ng'
+  then
+    run_cmd 'ng' 'analytics off'
+  fi
+fi
+
+# Angular
+# https://angular.dev/
+
+# Custom analytics (before Angular CLI v15)
+# https://github.com/angular/angular-cli/blob/14.2.x/docs/design/analytics.md
 [[ "${toptout_env}" == 'True' ]] && set_env 'NG_CLI_ANALYTICS_SHARE' 'false'
 
 # Appc Daemon
@@ -426,12 +454,13 @@ fi
 [[ "${toptout_env}" == 'True' ]] && set_env 'MOBILE_CENTER_TELEMETRY' 'off'
 
 # Arduino CLI
-# https://arduino.github.io/arduino-cli/latest/
+# https://docs.arduino.cc/arduino-cli/
 
-# Internal metrics
-[[ "${toptout_env}" == 'True' ]] && set_env 'ARDUINO_METRICS_ENABLED' 'false'
+# Update check
+# https://docs.arduino.cc/arduino-cli/installation
+[[ "${toptout_env}" == 'True' ]] && set_env 'ARDUINO_UPDATER_ENABLE_NOTIFICATION' 'false'
 
-# AWS Amplify CLI
+# AWS Amplify CLI (Gen 1)
 # https://aws.amazon.com/amplify/
 
 # Usage data
@@ -458,9 +487,9 @@ if [[ "${toptout_exec}" == 'True' ]]
 then
   if in_path 'cap'
   then
-    if in_path 'nx'
+    if in_path 'npx'
     then
-      run_cmd 'nx' 'cap telemetry off'
+      run_cmd 'npx' 'cap telemetry off'
     fi
   fi
 fi
@@ -487,7 +516,14 @@ fi
 # https://cordova.apache.org
 
 # Usage data
-[[ "${toptout_env}" == 'True' ]] && set_env 'CI' 'ANY_VALUE'
+# https://cordova.apache.org/archive/docs/en/12.x-2025.01/reference/cordova-cli/#cordova-telemetry-command
+if [[ "${toptout_exec}" == 'True' ]]
+then
+  if in_path 'cordova'
+  then
+    run_cmd 'cordova' 'telemetry off'
+  fi
+fi
 
 # Cube.js
 # https://cube.dev/
@@ -527,16 +563,29 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'FASTLANE_OPT_OUT_USAGE' 'YES'
 
-# Flagsmith API
+# Flagsmith API (historical self-hosted)
 # https://flagsmith.com/
 
 # Usage data
-[[ "${toptout_env}" == 'True' ]] && set_env 'TELEMETRY_DISABLED' 'ANY_VALUE'
+[[ "${toptout_env}" == 'True' ]] && set_env 'ENABLE_TELEMETRY' 'False'
 
 # Flutter
 # https://flutter.dev/
 
-# Crash reporting
+# Analytics and crash reporting
+if [[ "${toptout_exec}" == 'True' ]]
+then
+  if in_path 'flutter'
+  then
+    run_cmd 'flutter' '--disable-analytics'
+  fi
+fi
+
+# Flutter
+# https://flutter.dev/
+
+# Analytics and crash reporting (historical CLI config)
+# https://flutter.googlesource.com/mirrors/flutter/+/refs/tags/3.22.0-27.0.pre/packages/flutter_tools/lib/runner.dart
 if [[ "${toptout_exec}" == 'True' ]]
 then
   if in_path 'flutter'
@@ -546,22 +595,29 @@ then
 fi
 
 # Gatsby
-# https://www.gatsbyjs.org
+# https://www.gatsbyjs.com/
 
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'GATSBY_TELEMETRY_DISABLED' '1'
 
-# Golang
+# Go
 # https://go.dev/
 
 # Usage data
-# https://github.com/golang/go/discussions/58409
-[[ "${toptout_env}" == 'True' ]] && set_env 'GOTELEMETRY' 'off'
+# https://go.dev/doc/telemetry
+if [[ "${toptout_exec}" == 'True' ]]
+then
+  if in_path 'go'
+  then
+    run_cmd 'go' 'telemetry off'
+  fi
+fi
 
 # Hasura GraphQL engine
 # https://hasura.io
 
-# Usage data (CLI and Console)
+# GraphQL Engine server usage data
+# https://hasura.io/docs/2.0/deployment/graphql-engine-flags/reference/
 [[ "${toptout_env}" == 'True' ]] && set_env 'HASURA_GRAPHQL_ENABLE_TELEMETRY' 'false'
 
 # Humbug
@@ -597,7 +653,7 @@ fi
 # MeiliSearch
 # https://github.com/meilisearch/MeiliSearch
 
-# Usage data and crash reports
+# Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'MEILI_NO_ANALYTICS' 'true'
 
 # ML.NET CLI
@@ -630,22 +686,44 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'NC_DISABLE_TELE' '1'
 
-# Nuxt.js
-# https://nuxtjs.org/
+# NocoDB
+# https://www.nocodb.com/
+
+# Sentry error reports
+[[ "${toptout_env}" == 'True' ]] && set_env 'NC_DISABLE_ERR_REPORTS' 'true'
+
+# Nuxt
+# https://nuxt.com/
 
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'NUXT_TELEMETRY_DISABLED' '1'
 
+# Nuxt
+# https://nuxt.com/
+
+# Usage data (Nuxt 2 CLI)
+# https://nuxt.com/docs/2.x/api/configuration/configuration-telemetry
+if [[ "${toptout_exec}" == 'True' ]]
+then
+  if in_path 'nuxt' 'nuxi'
+  then
+    if in_path 'npx'
+    then
+      run_cmd 'npx' 'nuxt telemetry disable --global'
+    fi
+  fi
+fi
+
 # One Codex API - Python Client Library and CLI
 # https://www.onecodex.com/
 
-# Usage data
+# Error reports
 [[ "${toptout_env}" == 'True' ]] && set_env 'ONE_CODEX_NO_TELEMETRY' 'True'
 
 # Ory
 # https://www.ory.sh/
 
-# Usage data
+# Usage data (startup identification remains)
 [[ "${toptout_env}" == 'True' ]] && set_env 'SQA_OPT_OUT' 'true'
 
 # Oryx
@@ -654,42 +732,43 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'ORYX_DISABLE_TELEMETRY' 'true'
 
-# otel-launcher-node
+# Lightstep OpenTelemetry Node Launcher (deprecated)
 # https://github.com/lightstep/otel-launcher-node/
 
-# Usage data
+# Host metrics export
+# https://github.com/lightstep/otel-launcher-node/blob/main/README.md
 [[ "${toptout_env}" == 'True' ]] && set_env 'LS_METRICS_HOST_ENABLED' '0'
 
 # Pants
 # https://www.pantsbuild.org/
 
 # Usage data
-# https://www.pantsbuild.org/docs/reference-anonymous-telemetry
+# https://www.pantsbuild.org/2.32/reference/subsystems/anonymous-telemetry
 [[ "${toptout_env}" == 'True' ]] && set_env 'PANTS_ANONYMOUS_TELEMETRY_ENABLED' 'false'
 
 # Microsoft Power Platform CLI
-# https://docs.microsoft.com/en-us/powerapps/developer/data-platform/powerapps-cli
+# https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction
 
 # Usage data
-if [[ "${toptout_exec}" == 'True' ]]
-then
-  if in_path 'pac'
-  then
-    run_cmd 'pac' 'telemetry disable'
-  fi
-fi
+[[ "${toptout_env}" == 'True' ]] && set_env 'PP_TOOLS_TELEMETRY_OPTOUT' '1'
 
-# Prisma
+# Prisma 8
 # https://www.prisma.io/
 
 # Usage data
-# https://www.prisma.io/docs/concepts/more/telemetry#usage-data
+[[ "${toptout_env}" == 'True' ]] && set_env 'PRISMA_DISABLE_TELEMETRY' '1'
+
+# Prisma 6–7
+# https://www.prisma.io/
+
+# Usage data (Prisma 6)
+# https://www.prisma.io/docs/orm/v6/tools/prisma-cli
 [[ "${toptout_env}" == 'True' ]] && set_env 'CHECKPOINT_DISABLE' '1'
 
 # projector-cli
 # https://github.com/projector-cli/projector-cli
 
-# Usage data
+# CLI error reports
 [[ "${toptout_env}" == 'True' ]] && set_env 'TELEMETRY_ENABLED' '0'
 
 # PROSE Code Accelerator SDK
@@ -698,10 +777,18 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'PROSE_TELEMETRY_OPTOUT' 'ANY_VALUE'
 
-# Rasa
+# Rasa Open Source 3.x
 # https://rasa.com/
 
 # Usage data
+# https://legacy-docs-oss.rasa.com/docs/rasa/telemetry/telemetry/
+[[ "${toptout_env}" == 'True' ]] && set_env 'RASA_TELEMETRY_ENABLED' 'false'
+
+# Rasa Pro
+# https://rasa.com/
+
+# Usage data
+# https://rasa.com/docs/reference/telemetry
 [[ "${toptout_env}" == 'True' ]] && set_env 'RASA_TELEMETRY_ENABLED' 'false'
 
 # ReportPortal (JS client)
@@ -710,10 +797,11 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'REPORTPORTAL_CLIENT_JS_NO_ANALYTICS' 'true'
 
-# ReportPortal (Pytest plugin)
+# ReportPortal Pytest plugin
 # https://github.com/reportportal/agent-python-pytest
 
-# Usage data
+# Google Analytics launch metadata
+# https://github.com/reportportal/client-Python/blob/master/reportportal_client/client.py#L745-L746
 [[ "${toptout_env}" == 'True' ]] && set_env 'AGENT_NO_ANALYTICS' '1'
 
 # RESTler
@@ -747,31 +835,30 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'SALTO_TELEMETRY_DISABLE' '1'
 
-# Serverless Framework
+# Serverless Framework 3 and earlier
 # https://www.serverless.com/
 
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'SLS_TELEMETRY_DISABLED' '1'
 
-# Serverless Framework
+# Serverless Framework 3 and earlier
 # https://www.serverless.com/
 
 # Usage data (alternate environment variable)
 # https://github.com/serverless/serverless/blob/18d4d69eb3b1220814ab031690b6ef899280a93a/lib/utils/telemetry/are-disabled.js#L5-L9
 [[ "${toptout_env}" == 'True' ]] && set_env 'SLS_TRACKING_DISABLED' '1'
 
-# Salesforce CLI
-# https://developer.salesforce.com/tools/sfdxcli
+# Salesforce CLI (sf)
+# https://github.com/forcedotcom/cli
 
-# Usage data
-[[ "${toptout_env}" == 'True' ]] && set_env 'SFDX_DISABLE_TELEMETRY' 'true'
-
-# Salesforce CLI
-# https://developer.salesforce.com/tools/sfdxcli
-
-# Usage data (alternate environment variable)
-# https://github.com/forcedotcom/sfdx-core/blob/31fc950dd3fea9696d15e28ad944f07a08349e60/src/config/envVars.ts#L176-L179
+# Usage and error telemetry
 [[ "${toptout_env}" == 'True' ]] && set_env 'SF_DISABLE_TELEMETRY' 'true'
+
+# Salesforce DX CLI (legacy sfdx)
+# https://github.com/forcedotcom/cli
+
+# Usage data (legacy sfdx CLI)
+[[ "${toptout_env}" == 'True' ]] && set_env 'SFDX_DISABLE_TELEMETRY' 'true'
 
 # SKU
 # https://github.com/seek-oss/sku
@@ -783,14 +870,14 @@ fi
 # https://strapi.io/
 
 # Usage data
-# https://strapi.io/documentation/developer-docs/latest/setup-deployment-guides/configurations.html#environment
+# https://docs.strapi.io/cms/usage-information
 [[ "${toptout_env}" == 'True' ]] && set_env 'STRAPI_TELEMETRY_DISABLED' 'true'
 
 # Strapi
 # https://strapi.io/
 
-# Update check
-# https://strapi.io/documentation/developer-docs/latest/setup-deployment-guides/configurations.html#environment
+# Update notifications (Strapi v4 and earlier)
+# https://docs-v5.strapi.io/cms/migration/v4-to-v5/breaking-changes/removed-support-for-some-env-options
 [[ "${toptout_env}" == 'True' ]] && set_env 'STRAPI_DISABLE_UPDATE_NOTIFICATION' 'true'
 
 # Tuist
@@ -800,16 +887,16 @@ fi
 [[ "${toptout_env}" == 'True' ]] && set_env 'TUIST_STATS_OPT_OUT' '1'
 
 # TYPO3
-# https://github.com/instructure/canvas-lms
+# https://typo3.org/
 
-# Update check
-# https://docs.typo3.org/m/typo3/guide-installation/master/en-us/Legacy/Index.html#disabling-the-core-updater
+# Core updater (classic installations)
+# https://docs.typo3.org/m/typo3/reference-coreapi/13.4/en-us/Administration/Upgrade/Legacy/Index.html
 [[ "${toptout_env}" == 'True' ]] && set_env 'TYPO3_DISABLE_CORE_UPDATER' '1'
 
 # TYPO3
-# https://github.com/instructure/canvas-lms
+# https://typo3.org/
 
-# Update check (Apache compatibility)
+# Core updater (Apache compatibility)
 # https://forge.typo3.org/issues/53188
 [[ "${toptout_env}" == 'True' ]] && set_env 'REDIRECT_TYPO3_DISABLE_CORE_UPDATER' '1'
 
@@ -817,7 +904,7 @@ fi
 # https://github.com/microsoft/vstest/
 
 # Usage data
-# https://github.com/microsoft/vstest/blob/main/src/vstest.console/TestPlatformHelpers/TestRequestManager.cs#L1047
+# https://github.com/microsoft/vstest/blob/main/src/vstest.console/TestPlatformHelpers/TestRequestManager.cs
 [[ "${toptout_env}" == 'True' ]] && set_env 'VSTEST_TELEMETRY_OPTEDIN' '0'
 
 # VueDX
@@ -826,10 +913,11 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'VUEDX_TELEMETRY' 'off'
 
-# WAPM CLI
+# WAPM CLI (historical alpha)
 # https://wasmer.io/
 
-# Usage data
+# Sentry error logging
+# https://github.com/wasmerio/old-docs.wasmer.io/blob/master/ecosystem/wapm/cli.md
 if [[ "${toptout_exec}" == 'True' ]]
 then
   if in_path 'wapm'
@@ -844,18 +932,33 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'HINT_TELEMETRY' 'off'
 
-# Webiny
+# Webiny 5
 # https://www.webiny.com/
 
-# Usage data (env. var)
-# https://github.com/webiny/webiny-js/blob/0240c2000d1743160c601ae4ce40dd2f949d4d07/packages/telemetry/react.js#L9
+# Usage data
+if [[ "${toptout_exec}" == 'True' ]]
+then
+  if in_path 'webiny'
+  then
+    if in_path 'yarn'
+    then
+      run_cmd 'yarn' 'webiny disable-telemetry'
+    fi
+  fi
+fi
+
+# Webiny (before v5)
+# https://www.webiny.com/
+
+# Usage data (legacy frontend)
+# https://raw.githubusercontent.com/webiny/webiny-js/0240c2000d1743160c601ae4ce40dd2f949d4d07/packages/telemetry/react.js
 [[ "${toptout_env}" == 'True' ]] && set_env 'REACT_APP_WEBINY_TELEMETRY' 'false'
 
-# Webiny
+# Webiny (before v5)
 # https://www.webiny.com/
 
-# Usage data (command)
-# https://www.webiny.com/docs/key-topics/webiny-cli/#yarn-webiny-disable-tracking
+# Usage data (legacy CLI)
+# https://unpkg.com/@webiny/cli@3.2.0/cli.js
 if [[ "${toptout_exec}" == 'True' ]]
 then
   if in_path 'webiny'
@@ -880,10 +983,10 @@ fi
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'AUTOMATEDLAB_TELEMETRY_OPTIN' '0'
 
-# AutomatedLab
+# AutomatedLab (legacy)
 # https://github.com/AutomatedLab/AutomatedLab
 
-# Usage data (legacy env. var.)
+# Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'AUTOMATEDLAB_TELEMETRY_OPTOUT' '1'
 
 # AutoSPInstaller Online
@@ -893,24 +996,24 @@ fi
 # https://github.com/IvanJosipovic/AutoSPInstallerOnline/blob/3b4d0e3a7220632a00e36194ce540b8b34e9ed18/AutoSPInstaller.Core/Startup.cs#L36
 [[ "${toptout_env}" == 'True' ]] && set_env 'DisableTelemetry' 'True'
 
-# Batect
-# https://batect.dev/
+# Batect (before 0.85.0)
+# https://www.batect.dev/
 
-# Usage data
+# Usage data (before v0.85.0)
 [[ "${toptout_env}" == 'True' ]] && set_env 'BATECT_ENABLE_TELEMETRY' 'false'
 
 # Chef Workstation
 # https://docs.chef.io/workstation/
 
 # Usage data
-# https://docs.chef.io/workstation/privacy/#opting-out
+# https://docs.chef.io/workstation/25/privacy/#opting-out
 [[ "${toptout_env}" == 'True' ]] && set_env 'CHEF_TELEMETRY_OPT_OUT' '1'
 
 # Consul
 # https://www.consul.io/
 
 # Update check
-# https://www.consul.io/docs/agent/options#disable_update_check
+# https://developer.hashicorp.com/consul/docs/reference/agent/configuration-file/general#disable_update_check
 [[ "${toptout_env}" == 'True' ]] && set_env 'CHECKPOINT_DISABLE' 'ANY_VALUE'
 
 # Dagger
@@ -958,17 +1061,17 @@ fi
 # https://www.infracost.io/docs/integrations/environment_variables/#infracost_skip_update_check
 [[ "${toptout_env}" == 'True' ]] && set_env 'INFRACOST_SKIP_UPDATE_CHECK' 'true'
 
-# Kics
+# KICS
 # https://kics.io/
 
-# Usage data (current)
+# Crash reporting
 # https://github.com/Checkmarx/kics/issues/3876
-[[ "${toptout_env}" == 'True' ]] && set_env 'DISABLE_CRASH_REPORT' '1'
+[[ "${toptout_env}" == 'True' ]] && set_env 'DISABLE_CRASH_REPORT' '0'
 
-# Kics
+# KICS
 # https://kics.io/
 
-# Usage data (legacy)
+# Usage data (legacy versions)
 # https://github.com/Checkmarx/kics/issues/3876
 [[ "${toptout_env}" == 'True' ]] && set_env 'KICS_COLLECT_TELEMETRY' '0'
 
@@ -976,7 +1079,7 @@ fi
 # https://kpow.io/
 
 # Usage data
-# https://docs.kpow.io/about/data-collection#how-do-i-opt-out
+# https://docs.factorhouse.io/reference/data-collection
 [[ "${toptout_env}" == 'True' ]] && set_env 'ALLOW_UI_ANALYTICS' 'false'
 
 # kubeapt
@@ -1006,16 +1109,16 @@ fi
 # PnP PowerShell
 # https://pnp.github.io/powershell/
 
-# Usage data (env. var)
-# https://pnp.github.io/powershell/articles/configuration.html#disable-or-enable-telemetry
-[[ "${toptout_env}" == 'True' ]] && set_env 'PNPPOWERSHELL_DISABLETELEMETRY' 'true'
-
-# PnP PowerShell
-# https://pnp.github.io/powershell/
-
 # Update check
 # https://pnp.github.io/powershell/articles/updatenotifications.html
 [[ "${toptout_env}" == 'True' ]] && set_env 'PNPPOWERSHELL_UPDATECHECK' 'false'
+
+# PnP PowerShell (before v3.4.2)
+# https://pnp.github.io/powershell/
+
+# Usage data
+# https://pnp.github.io/powershell/articles/telemetry.html
+[[ "${toptout_env}" == 'True' ]] && set_env 'PNPPOWERSHELL_DISABLETELEMETRY' 'true'
 
 # Pulumi
 # https://www.pulumi.com/
@@ -1067,10 +1170,11 @@ fi
 # https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs#disable_terraform_partner_id
 [[ "${toptout_env}" == 'True' ]] && set_env 'ARM_DISABLE_TERRAFORM_PARTNER_ID' 'true'
 
-# Cloud Development Kit for Terraform
+# CDK for Terraform (archived)
 # https://github.com/hashicorp/terraform-cdk
 
 # Usage data
+# https://docs.hashicorp.com/terraform/cdktf/telemetry
 [[ "${toptout_env}" == 'True' ]] && set_env 'CHECKPOINT_DISABLE' 'ANY_VALUE'
 
 # Vagrant
@@ -1088,9 +1192,10 @@ fi
 [[ "${toptout_env}" == 'True' ]] && set_env 'VAGRANT_BOX_UPDATE_CHECK_DISABLE' 'ANY_VALUE'
 
 # Weave Net
-# https://www.weave.works/
+# https://github.com/weaveworks/weave
 
-# Update check
+# Update check (before v2.8.2)
+# https://aventer-ug.github.io/weave/install/installing-weave
 [[ "${toptout_env}" == 'True' ]] && set_env 'CHECKPOINT_DISABLE' '1'
 
 # werf
@@ -1100,7 +1205,7 @@ fi
 [[ "${toptout_env}" == 'True' ]] && set_env 'WERF_TELEMETRY' '0'
 
 # WKSctl
-# https://www.weave.works/oss/wksctl/
+# https://github.com/weaveworks/wksctl
 
 # Update check
 [[ "${toptout_env}" == 'True' ]] && set_env 'CHECKPOINT_DISABLE' '1'
@@ -1114,21 +1219,21 @@ fi
 # Oh My Zsh
 # https://ohmyz.sh/
 
-# Update check
+# Update checks (legacy environment override)
 [[ "${toptout_env}" == 'True' ]] && set_env 'DISABLE_AUTO_UPDATE' 'true'
 
 # PowerShell Core
 # https://github.com/powershell/powershell
 
 # Usage data
-# https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry
+# https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_telemetry?view=powershell-7.6
 [[ "${toptout_env}" == 'True' ]] && set_env 'POWERSHELL_TELEMETRY_OPTOUT' '1'
 
 # PowerShell Core
 # https://github.com/powershell/powershell
 
 # Update check
-# https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_update_notification
+# https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_update_notifications?view=powershell-7.6
 [[ "${toptout_env}" == 'True' ]] && set_env 'POWERSHELL_UPDATECHECK' 'Off'
 
 # Azure Application Insights (VSCode)
@@ -1136,10 +1241,3 @@ fi
 
 # Usage data
 [[ "${toptout_env}" == 'True' ]] && set_env 'AITOOLSVSCODE_DISABLETELEMETRY' 'ANY_VALUE'
-
-# JavaScript debugger (VSCode)
-# https://marketplace.visualstudio.com/items?itemName=ms-vscode.js-debug
-
-# Usage data
-# https://github.com/microsoft/vscode-js-debug/blob/12ec6df97f45b25b168e1eac8a17b802af73806f/src/ioc.ts#L168
-[[ "${toptout_env}" == 'True' ]] && set_env 'DA_TEST_DISABLE_TELEMETRY' '1'
