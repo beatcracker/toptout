@@ -6,6 +6,7 @@ lockfile_platforms = ["linux-x64", "linux-x64-musl", "linux-arm64", "linux-arm64
 powershell = "latest"
 node = "lts"
 jsonschema = "latest"
+uv = "latest"
 "npm:@redocly/cli" = "latest"
 "aqua:biomejs/biome" = "latest"
 "aqua:rvben/rumdl" = "latest"
@@ -32,6 +33,7 @@ run = "npx --yes http-server@14.1.1 docs -a 127.0.0.1 -p 8765 -c-1 -o /api-docs/
 [tasks.fmt]
 description = "Format maintained source files"
 run = [
+  "pwsh -NoProfile -File build.ps1 fmt-data-order",
   "biome format --config-path {{ vars.biome_config }} --write .",
   "rumdl fmt --config {{ vars.rumdl_config }} .",
   "taplo format --config {{ vars.taplo_config }} {{ vars.toml_glob }}",
@@ -47,5 +49,5 @@ run = [
   "taplo format --check --config {{ vars.taplo_config }} {{ vars.toml_glob }}",
   'editorconfig-checker -disable-insert-final-newline -disable-indent-size -exclude "{{ vars.editorconfig_exclude }}"',
   "actionlint -shellcheck=",
-  "pwsh -NoProfile -File build.ps1 test test-code-format api-schema-lint",
+  "pwsh -NoProfile -File build.ps1 test api-schema-lint",
 ]

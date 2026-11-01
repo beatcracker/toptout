@@ -126,8 +126,46 @@ function Format-Code {
     }
 }
 
-task fmt-code { Format-Code }
-task test-code-format { Format-Code -Check }
+function Format-Python {
+    param([switch]$Check)
+
+    $ruff = 'ruff@0.17.3'
+    $source = "$BuildRoot/helpers"
+    $lintArgs = @('check', '--select', 'E4,E7,E9,F,I,UP,B')
+    $formatArgs = @('format')
+
+    if ($Check) {
+        $formatArgs += '--check'
+    }
+    else {
+        $lintArgs += '--fix'
+    }
+
+    exec { & uvx $ruff @lintArgs $source }
+    exec { & uvx $ruff @formatArgs $source }
+}
+
+task fmt-code {
+    Format-Code
+    Format-Python
+}
+
+task test-code-format {
+    Format-Code -Check
+    Format-Python -Check
+}
+
+function Format-DataOrder {
+    param([switch]$Check)
+
+    $mode = if ($Check) { '--check' } else { '--fix' }
+    exec {
+        & uv run --locked --script "$BuildRoot/helpers/order-json.py" $mode
+    }
+}
+
+task fmt-data-order { Format-DataOrder }
+task test-data-order { Format-DataOrder -Check }
 
 task . -Jobs @(
     'test'
@@ -149,7 +187,9 @@ task api -Jobs @(
 task test -Jobs @(
     'test-schema'
     'test-code'
+    'test-code-format'
     'test-data'
+    'test-data-order'
 )
 
 task clean {
